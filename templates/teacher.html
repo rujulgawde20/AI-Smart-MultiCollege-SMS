@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Teacher Dashboard
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+}
+
+.panel{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.task{
+background:#1e293b;
+padding:12px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.action-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.action{
+background:#1e293b;
+padding:20px;
+text-align:center;
+border-radius:15px;
+cursor:pointer;
+}
+
+.action:hover{
+background:#4f46e5;
+}
+
+</style>
+
+<h1>👨‍🏫 Teacher Dashboard</h1>
+<p>Manage Students, Assignments & AI Analytics</p>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Students</h3>
+<h1>240</h1>
+</div>
+
+<div class="card">
+<h3>Assignments</h3>
+<h1>18</h1>
+</div>
+
+<div class="card">
+<h3>Classes Today</h3>
+<h1>5</h1>
+</div>
+
+<div class="card">
+<h3>Average Result</h3>
+<h1>86%</h1>
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="panel">
+
+<h2>📊 Student Performance</h2>
+
+<br>
+
+<canvas id="teacherChart"></canvas>
+
+</div>
+
+<div class="panel">
+
+<h2>📢 Tasks</h2>
+
+<br>
+
+<div class="task">Check DBMS Assignment</div>
+<div class="task">Prepare AI Quiz</div>
+<div class="task">Upload Attendance</div>
+<div class="task">Review Final Year Projects</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="action-grid">
+
+<div class="action">📚 Notes</div>
+
+<div class="action">📝 Assignments</div>
+
+<div class="action">📊 Results</div>
+
+<div class="action">📅 Attendance</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+new Chart(document.getElementById('teacherChart'), {
+type:'bar',
+data:{
+labels:['SE','TE','BE'],
+datasets:[{
+label:'Average Marks',
+data:[75,82,89]
+}]
+}
+});
+
+</script>
+
+{% endblock %}

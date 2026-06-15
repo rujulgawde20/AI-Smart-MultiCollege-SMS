@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Runati</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:#050816;
+}
+
+/* Animated Background */
+
+body::before{
+    content:'';
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:linear-gradient(45deg,#00e5ff,#7b61ff);
+    border-radius:50%;
+    top:-200px;
+    left:-150px;
+    filter:blur(120px);
+    animation:float1 8s infinite alternate;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:linear-gradient(45deg,#ff4ecd,#7b61ff);
+    border-radius:50%;
+    bottom:-200px;
+    right:-150px;
+    filter:blur(120px);
+    animation:float2 10s infinite alternate;
+}
+
+@keyframes float1{
+    from{transform:translateY(0);}
+    to{transform:translateY(80px);}
+}
+
+@keyframes float2{
+    from{transform:translateY(0);}
+    to{transform:translateY(-80px);}
+}
+
+/* Main Container */
+
+.container{
+    width:1000px;
+    height:600px;
+    display:flex;
+    backdrop-filter:blur(25px);
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 0 50px rgba(0,0,0,0.5);
+    z-index:10;
+}
+
+/* Left Side */
+
+.left{
+    flex:1;
+    padding:60px;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.logo{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.left h1{
+    font-size:42px;
+    line-height:1.3;
+    margin-bottom:20px;
+}
+
+.left p{
+    color:#d1d5db;
+    font-size:16px;
+    line-height:1.8;
+}
+
+/* Right Side */
+
+.right{
+    width:420px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(30px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    width:85%;
+}
+
+.login-box h2{
+    color:white;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    outline:none;
+}
+
+.input-group input::placeholder{
+    color:#b8c0cc;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#00e5ff,#7b61ff);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+}
+
+.footer{
+    margin-top:25px;
+    text-align:center;
+    color:#b8c0cc;
+    font-size:13px;
+}
+
+.ai-badge{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:8px 16px;
+    border-radius:50px;
+    background:rgba(255,255,255,0.08);
+    color:#00e5ff;
+    font-size:14px;
+}
+
+@media(max-width:900px){
+
+.container{
+    flex-direction:column;
+    width:95%;
+    height:auto;
+}
+
+.right{
+    width:100%;
+    padding:40px 0;
+}
+
+.left{
+    padding:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="ai-badge">
+            🤖 AI Powered Education Platform
+        </div>
+
+        <div class="logo">
+            🎓
+        </div>
+
+        <h1>
+            Runati
+        </h1>
+
+        <p>
+            A next-generation SaaS platform designed for multiple colleges,
+            intelligent learning, AI-generated quizzes, academic analytics,
+            smart performance tracking and AI-powered student assistance.
+        </p>
+
+    </div>
+
+    <div class="right">
+
+        <div class="login-box">
+
+            <h2>Welcome Back</h2>
+
+            <form method="POST">
+
+                <div class="input-group">
+                    <input type="email"
+                           name="email"
+                           placeholder="Email Address"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password"
+                           name="password"
+                           placeholder="Password"
+                           required>
+                </div>
+
+                <button class="login-btn">
+                    Login to Dashboard
+                </button>
+
+            </form>
+
+            <div class="footer">
+                Smart Learning • Smart Analytics • Smart Future
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

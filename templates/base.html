@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}{% endblock %}</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    display:flex;
+}
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:#111827;
+    padding:25px;
+    position:fixed;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:600;
+    margin-bottom:40px;
+    color:#60a5fa;
+}
+
+.menu a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    padding:14px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.menu a:hover{
+    background:#1e293b;
+}
+
+.main{
+    margin-left:260px;
+    width:100%;
+    padding:30px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        🎓 AI Smart SMS
+    </div>
+
+    <div class="menu">
+
+        <a href="#">Dashboard</a>
+        <a href="#">AI Chatbot</a>
+        <a href="#">Notes</a>
+        <a href="#">Quizzes</a>
+        <a href="#">Performance</a>
+        <a href="#">Timetable</a>
+
+    </div>
+
+</div>
+
+<div class="main">
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</body>
+</html>

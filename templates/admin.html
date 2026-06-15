@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>🏢 College Admin Dashboard</h1>
+<p>Manage Teachers, Students and Departments</p>
+
+<br>
+
+<div class="cards">
+
+<div class="stat-card">
+<h3>Total Students</h3>
+<h1>3500</h1>
+</div>
+
+<div class="stat-card">
+<h3>Total Teachers</h3>
+<h1>185</h1>
+</div>
+
+<div class="stat-card">
+<h3>Departments</h3>
+<h1>12</h1>
+</div>
+
+<div class="stat-card">
+<h3>Placements</h3>
+<h1>91%</h1>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>📈 College Analytics</h2>
+
+<br>
+
+<canvas id="adminChart"></canvas>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+new Chart(document.getElementById('adminChart'),{
+type:'line',
+data:{
+labels:['2022','2023','2024','2025','2026'],
+datasets:[{
+label:'Placement Rate',
+data:[72,78,82,88,91]
+}]
+}
+});
+
+</script>
+
+{% endblock %}
