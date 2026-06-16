@@ -1,0 +1,97 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}
+College Notices
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.page-header{
+    margin-bottom:30px;
+}
+
+.page-header h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.page-header p{
+    color:#94a3b8;
+}
+
+.notice-container{
+    display:grid;
+    gap:20px;
+}
+
+.notice-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:25px;
+    backdrop-filter:blur(20px);
+    transition:0.3s;
+}
+
+.notice-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.notice-title{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:10px;
+    color:white;
+}
+
+.notice-message{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+.notice-badge{
+    display:inline-block;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+</style>
+
+<div class="page-header">
+    <h1>📢 College Notices</h1>
+    <p>Latest announcements, events and important updates.</p>
+</div>
+
+<div class="notice-container">
+
+{% for notice in notices %}
+
+<div class="notice-card">
+
+    <div class="notice-badge">
+        Important Notice
+    </div>
+
+    <div class="notice-title">
+        {{ notice.title }}
+    </div>
+
+    <div class="notice-message">
+        {{ notice.message }}
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
+```

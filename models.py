@@ -40,16 +40,13 @@ class Quiz(db.Model):
 
 class Result(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-
     student_id = db.Column(db.Integer, db.ForeignKey('user.id'))
-
     score = db.Column(db.Integer)
 
 
 class Notice(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-
+    title = db.Column(db.String(200))
     message = db.Column(db.Text)
-
-    college_id = db.Column(db.Integer, db.ForeignKey('college.id'))
-    branch_id = db.Column(db.Integer, db.ForeignKey('branch.id'))
+    college_id = db.Column(db.Integer)
+    branch_id = db.Column(db.Integer)

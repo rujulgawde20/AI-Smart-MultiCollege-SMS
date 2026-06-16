@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Teacher
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.form-container{
+    max-width:700px;
+    margin:auto;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:40px;
+}
+
+.page-title{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#94a3b8;
+    margin-bottom:30px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.input-group input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#1e293b;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+}
+
+.info-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+}
+
+.card h2{
+    margin:0;
+}
+
+.card p{
+    color:#94a3b8;
+}
+
+</style>
+
+<h1 class="page-title">👨‍🏫 Add New Teacher</h1>
+<p class="subtitle">
+AI Smart Multi-College Student Management System
+</p>
+
+<div class="info-cards">
+
+    <div class="card">
+        <h2>185</h2>
+        <p>Total Teachers</p>
+    </div>
+
+    <div class="card">
+        <h2>12</h2>
+        <p>Departments</p>
+    </div>
+
+    <div class="card">
+        <h2>91%</h2>
+        <p>Faculty Rating</p>
+    </div>
+
+</div>
+
+<div class="form-container">
+
+<form method="POST">
+
+    <div class="input-group">
+        <label>Teacher Name</label>
+        <input type="text" name="name" required>
+    </div>
+
+    <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" name="password" required>
+    </div>
+
+    <button type="submit" class="submit-btn">
+        ➕ Add Teacher
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

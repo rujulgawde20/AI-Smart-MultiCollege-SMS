@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Teachers
+{% endblock %}
+
+{% block content %}
+
+<h1>👨‍🏫 Teachers List</h1>
+
+<br>
+
+<table style="width:100%;border-collapse:collapse;">
+
+    <tr style="background:#1e293b;">
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Action</th>
+    </tr>
+
+    {% for teacher in teachers %}
+
+    <tr>
+        <td>{{ teacher.id }}</td>
+        <td>{{ teacher.name }}</td>
+        <td>{{ teacher.email }}</td>
+        <td>{{ teacher.role }}</td>
+
+        <td>
+            <a href="/delete-teacher/{{ teacher.id }}">
+                ❌ Delete
+            </a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
