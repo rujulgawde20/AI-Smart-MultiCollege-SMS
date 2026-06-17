@@ -1,6 +1,16 @@
 from flask import Blueprint, render_template, request, redirect
-from models import User,Notice
+from models import User,Notice,Note,Quiz,Result
 from extensions import db, bcrypt
+from werkzeug.utils import secure_filename
+from groq import Groq
+from dotenv import load_dotenv
+import os
+load_dotenv()
+print(os.getenv("GROQ_API_KEY"))
+
+client = Groq(
+    api_key=os.getenv("GROQ_API_KEY")
+)
 
 dash_bp = Blueprint('dash', __name__)
 
@@ -41,7 +51,7 @@ def superadmin():
 
 
 # =========================
-# ADD STUDENT
+# ADD STUDENT AND VIEW QUIZZES
 # =========================
 
 @dash_bp.route('/add-student', methods=['GET', 'POST'])
@@ -69,6 +79,15 @@ def add_student():
 
     return render_template('add_student.html')
 
+@dash_bp.route('/student-quizzes')
+def student_quizzes():
+
+    quizzes = Quiz.query.all()
+
+    return render_template(
+        'student_quizzes.html',
+        quizzes=quizzes
+    )
 # =========================
 # ADD TEACHER
 # =========================
@@ -109,7 +128,7 @@ def teachers():
     )
 
 # =========================
-# ADD NOTICE
+# ADD and Edit NOTICE 
 # =========================
 @dash_bp.route('/add-notice', methods=['GET','POST'])
 def add_notice():
@@ -132,8 +151,27 @@ def add_notice():
         return redirect('/notices')
 
     return render_template('add_notice.html')
+
+@dash_bp.route('/edit-notice/<int:id>', methods=['GET','POST'])
+def edit_notice(id):
+
+    notice = Notice.query.get_or_404(id)
+
+    if request.method == 'POST':
+
+        notice.title = request.form['title']
+        notice.message = request.form['message']
+
+        db.session.commit()
+
+        return redirect('/notices')
+
+    return render_template(
+        'edit_notice.html',
+        notice=notice
+    )
 # =========================
-# VIEW ALL STUDENTS
+# VIEW And Delete ALL STUDENTS
 # =========================
 
 @dash_bp.route('/students')
@@ -158,7 +196,7 @@ def delete_student(id):
     return redirect('/students')
 
 # =========================
-# VIEW TEACHERS Route
+# VIEW And Delete TEACHERS Route
 # =========================
 
 
@@ -183,7 +221,7 @@ def delete_teacher(id):
     return redirect('/teachers')
 
 # =========================
-# VIEW NOTICES Route
+# VIEW And Delete NOTICES Route
 # =========================
 @dash_bp.route('/notices')
 def notices():
@@ -194,3 +232,271 @@ def notices():
         'notices.html',
         notices=notices
     )
+
+@dash_bp.route('/delete-notice/<int:id>')
+def delete_notice(id):
+
+    notice = Notice.query.get_or_404(id)
+
+    db.session.delete(notice)
+    db.session.commit()
+
+    return redirect('/notices')
+
+# =========================
+# Add Upload Route Notes and View Notes Page and Delete Notes
+# =========================
+
+@dash_bp.route('/upload-notes', methods=['GET', 'POST'])
+def upload_notes():
+
+    if request.method == 'POST':
+
+        title = request.form['title']
+
+        file = request.files['file']
+
+        filename = secure_filename(file.filename)
+
+        file.save(
+            os.path.join(
+                'static/uploads',
+                filename
+            )
+        )
+
+        note = Note(
+            title=title,
+            file=filename,
+            college_id=1,
+            branch_id=1
+        )
+
+        db.session.add(note)
+        db.session.commit()
+
+        return redirect('/notes')
+
+    return render_template('add_note.html')
+
+@dash_bp.route('/notes')
+def notes():
+
+    notes = Note.query.all()
+
+    return render_template(
+        'notes.html',
+        notes=notes
+    )
+
+@dash_bp.route('/delete-note/<int:id>')
+def delete_note(id):
+
+    note = Note.query.get_or_404(id)
+
+    db.session.delete(note)
+    db.session.commit()
+
+    return redirect('/notes')
+
+#=========================
+#Create Route for Quizzes
+#=========================
+@dash_bp.route('/add-quiz', methods=['GET', 'POST'])
+def add_quiz():
+
+    if request.method == 'POST':
+
+        title = request.form['title']
+        question = request.form['question']
+
+        option1 = request.form['option1']
+        option2 = request.form['option2']
+        option3 = request.form['option3']
+        option4 = request.form['option4']
+
+        answer = request.form['answer']
+
+        quiz = Quiz(
+            title=title,
+            question=question,
+            option1=option1,
+            option2=option2,
+            option3=option3,
+            option4=option4,
+            answer=answer,
+            college_id=1,
+            branch_id=1
+        )
+
+        db.session.add(quiz)
+        db.session.commit()
+
+        return redirect('/view-quizzes')
+
+    return render_template('add_quiz.html')
+
+
+#=========================
+#VIEW QUIZZES AND DELETE QUIZZES
+#=========================
+@dash_bp.route('/view-quizzes')
+def view_quizzes():
+
+    quizzes = Quiz.query.all()
+
+    return render_template(
+        'quizzes.html',
+        quizzes=quizzes
+    )
+
+#=========================
+# EDIT QUIZ
+#=========================
+
+@dash_bp.route('/edit-quiz/<int:id>', methods=['GET', 'POST'])
+def edit_quiz(id):
+
+    quiz = Quiz.query.get_or_404(id)
+
+    if request.method == 'POST':
+
+        quiz.title = request.form['title']
+        quiz.question = request.form['question']
+
+        quiz.option1 = request.form['option1']
+        quiz.option2 = request.form['option2']
+        quiz.option3 = request.form['option3']
+        quiz.option4 = request.form['option4']
+
+        quiz.answer = request.form['answer']
+
+        db.session.commit()
+
+        return redirect('/view-quizzes')
+
+    return render_template(
+        'edit_quiz.html',
+        quiz=quiz
+    )
+
+@dash_bp.route('/delete-quiz/<int:id>')
+def delete_quiz(id):
+
+    quiz = Quiz.query.get_or_404(id)
+
+    db.session.delete(quiz)
+    db.session.commit()
+
+    return redirect('/view-quizzes')
+
+# =========================
+
+# ATTEMPT QUIZ
+
+# =========================
+@dash_bp.route('/attempt-quiz/<int:id>', methods=['GET', 'POST'])
+def attempt_quiz(id):
+
+    quiz = Quiz.query.get_or_404(id)
+
+    if request.method == 'POST':
+
+        selected_answer = request.form['answer']
+
+        if selected_answer == quiz.answer:
+            score = 1
+        else:
+            score = 0
+
+        result = Result(
+            student_name='Student',
+            quiz_id=quiz.id,
+            score=score,
+            college_id=1,
+            branch_id=1
+        )
+
+        db.session.add(result)
+        db.session.commit()
+
+        return render_template(
+            'quiz_result.html',
+            score=score,
+            quiz=quiz
+        )
+
+    return render_template(
+        'attempt_quiz.html',
+        quiz=quiz
+    )
+
+# Admin Result Page
+@dash_bp.route('/results')
+def results():
+
+    results = Result.query.all()
+
+    return render_template(
+        'results.html',
+        results=results
+    )
+
+# Leadership Board Route
+
+@dash_bp.route('/leaderboard')
+def leaderboard():
+
+    results = Result.query.order_by(
+        Result.score.desc()
+    ).all()
+
+    return render_template(
+        'leaderboard.html',
+        results=results
+    )
+
+# =========================
+# AI QUIZ GENERATOR
+# =========================
+
+@dash_bp.route('/ai-quiz', methods=['GET', 'POST'])
+def ai_quiz():
+
+    if request.method == 'POST':
+
+        topic = request.form['topic']
+
+        prompt = f"""
+Generate ONE multiple choice question on {topic}.
+
+Return EXACTLY in this format:
+
+Question: ...
+
+A. ...
+B. ...
+C. ...
+D. ...
+
+Answer: ...
+"""
+
+        response = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ]
+        )
+
+        quiz_text = response.choices[0].message.content
+
+        return render_template(
+            'ai_result.html',
+            quiz_text=quiz_text
+        )
+
+    return render_template('ai_quiz.html')

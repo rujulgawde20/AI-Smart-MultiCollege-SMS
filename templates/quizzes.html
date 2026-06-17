@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Quiz Management
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.page-title h1{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.page-title p{
+    color:#94a3b8;
+}
+
+.add-btn{
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.quiz-container{
+    display:grid;
+    gap:20px;
+}
+
+.quiz-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:25px;
+    backdrop-filter:blur(20px);
+    transition:.3s;
+}
+
+.quiz-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.quiz-badge{
+    display:inline-block;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.quiz-title{
+    font-size:24px;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.quiz-question{
+    color:#cbd5e1;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.option-box{
+    background:#1e293b;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.btn-group{
+    margin-top:20px;
+    display:flex;
+    gap:12px;
+}
+
+.edit-btn{
+    background:#3b82f6;
+    color:white;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.empty-box{
+    text-align:center;
+    padding:60px;
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+</style>
+
+<div class="page-header">
+
+<div class="page-title">
+    <h1>📝 Quiz Management</h1>
+    <p>Create, manage and monitor student quizzes.</p>
+</div>
+
+<a href="/add-quiz" class="add-btn">
+    ➕ Add Quiz
+</a>
+
+</div>
+
+{% if quizzes %}
+
+<div class="quiz-container">
+
+{% for quiz in quizzes %}
+
+<div class="quiz-card">
+
+<div class="quiz-badge">
+    Quiz
+</div>
+
+<div class="quiz-title">
+    {{ quiz.title }}
+</div>
+
+<div class="quiz-question">
+    {{ quiz.question }}
+</div>
+
+<div class="option-box">
+    A. {{ quiz.option1 }}
+</div>
+
+<div class="option-box">
+    B. {{ quiz.option2 }}
+</div>
+
+<div class="option-box">
+    C. {{ quiz.option3 }}
+</div>
+
+<div class="option-box">
+    D. {{ quiz.option4 }}
+</div>
+
+<div class="btn-group">
+
+    <a href="/edit-quiz/{{ quiz.id }}"
+       class="edit-btn">
+       ✏️ Edit
+    </a>
+
+    <a href="/delete-quiz/{{ quiz.id }}"
+       class="delete-btn"
+       onclick="return confirm('Delete this quiz?')">
+       🗑 Delete
+    </a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-box">
+
+<h2>📝 No Quizzes Available</h2>
+
+<br>
+
+<p>
+    Create your first quiz using the Add Quiz button.
+</p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Quiz
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.quiz-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.quiz-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:35px;
+    backdrop-filter:blur(20px);
+}
+
+.page-title{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.page-subtitle{
+    color:#94a3b8;
+    margin-bottom:30px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-control{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#1e293b;
+    color:white;
+    font-size:15px;
+}
+
+textarea.form-control{
+    min-height:120px;
+    resize:vertical;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+}
+
+.quiz-icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+</style>
+
+<div class="quiz-container">
+
+
+<div class="quiz-card">
+
+    <div class="quiz-icon">
+        📝
+    </div>
+
+    <h1 class="page-title">
+        Create New Quiz
+    </h1>
+
+    <p class="page-subtitle">
+        Add quiz questions for students and track their performance.
+    </p>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Quiz Title</label>
+            <input type="text"
+                   name="title"
+                   class="form-control"
+                   placeholder="Enter Quiz Title"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Question</label>
+            <textarea name="question"
+                      class="form-control"
+                      placeholder="Enter Quiz Question"
+                      required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Option 1</label>
+            <input type="text"
+                   name="option1"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Option 2</label>
+            <input type="text"
+                   name="option2"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Option 3</label>
+            <input type="text"
+                   name="option3"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Option 4</label>
+            <input type="text"
+                   name="option4"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Correct Answer</label>
+            <input type="text"
+                   name="answer"
+                   class="form-control"
+                   placeholder="Enter Correct Answer"
+                   required>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            🚀 Create Quiz
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+{% endblock %}

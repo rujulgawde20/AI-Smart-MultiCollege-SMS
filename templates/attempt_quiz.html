@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Attempt Quiz
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.quiz-wrapper{
+    max-width:900px;
+    margin:auto;
+}
+
+.quiz-header{
+    margin-bottom:30px;
+}
+
+.quiz-header h1{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.quiz-header p{
+    color:#94a3b8;
+}
+
+.quiz-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(20px);
+}
+
+.question-box{
+    font-size:24px;
+    font-weight:600;
+    margin-bottom:25px;
+}
+
+.option{
+    background:#1e293b;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#334155;
+}
+
+.option input{
+    margin-right:10px;
+}
+
+.submit-btn{
+    margin-top:20px;
+    border:none;
+    padding:14px 25px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    color:white;
+    cursor:pointer;
+    background:linear-gradient(
+        135deg,
+        #4f46e5,
+        #06b6d4
+    );
+}
+
+.submit-btn:hover{
+    opacity:0.9;
+}
+
+</style>
+
+<div class="quiz-wrapper">
+
+<div class="quiz-header">
+
+<h1>📝 {{ quiz.title }}</h1>
+
+<p>
+    Select the correct answer and submit the quiz.
+</p>
+
+</div>
+
+<div class="quiz-card">
+
+<form method="POST">
+
+<div class="question-box">
+    {{ quiz.question }}
+</div>
+
+<label class="option">
+    <input type="radio"
+           name="answer"
+           value="{{ quiz.option1 }}">
+    {{ quiz.option1 }}
+</label>
+
+<label class="option">
+    <input type="radio"
+           name="answer"
+           value="{{ quiz.option2 }}">
+    {{ quiz.option2 }}
+</label>
+
+<label class="option">
+    <input type="radio"
+           name="answer"
+           value="{{ quiz.option3 }}">
+    {{ quiz.option3 }}
+</label>
+
+<label class="option">
+    <input type="radio"
+           name="answer"
+           value="{{ quiz.option4 }}">
+    {{ quiz.option4 }}
+</label>
+
+<button class="submit-btn">
+    🚀 Submit Quiz
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

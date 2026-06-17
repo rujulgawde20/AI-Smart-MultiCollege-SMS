@@ -32,16 +32,48 @@ class Quiz(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
     title = db.Column(db.String(200))
-    questions = db.Column(db.Text)
 
-    college_id = db.Column(db.Integer, db.ForeignKey('college.id'))
-    branch_id = db.Column(db.Integer, db.ForeignKey('branch.id'))
+    question = db.Column(db.Text)
+
+    option1 = db.Column(db.String(200))
+    option2 = db.Column(db.String(200))
+    option3 = db.Column(db.String(200))
+    option4 = db.Column(db.String(200))
+
+    answer = db.Column(db.String(200))
+
+    college_id = db.Column(
+        db.Integer,
+        db.ForeignKey('college.id')
+    )
+
+    branch_id = db.Column(
+        db.Integer,
+        db.ForeignKey('branch.id')
+    )
 
 
 class Result(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    student_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+
+    student_name = db.Column(db.String(100))
+
+    quiz_id = db.Column(
+        db.Integer,
+        db.ForeignKey('quiz.id')
+    )
+
     score = db.Column(db.Integer)
+
+    college_id = db.Column(
+        db.Integer,
+        db.ForeignKey('college.id')
+    )
+
+    branch_id = db.Column(
+        db.Integer,
+        db.ForeignKey('branch.id')
+    )
 
 
 class Notice(db.Model):

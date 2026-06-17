@@ -6,31 +6,158 @@ Add Notice
 
 {% block content %}
 
-<h1>📢 Add Notice</h1>
+<style>
 
-<form method="POST">
+.notice-page{
+    max-width:800px;
+    margin:auto;
+}
 
-    <input
-        type="text"
-        name="title"
-        placeholder="Notice Title"
-        required>
+.notice-header{
+    margin-bottom:30px;
+}
 
-    <br><br>
+.notice-header h1{
+    font-size:34px;
+    font-weight:700;
+    color:white;
+    margin-bottom:8px;
+}
 
-    <textarea
-        name="message"
-        rows="6"
-        placeholder="Notice Message"
-        required>
-    </textarea>
+.notice-header p{
+    color:#94a3b8;
+    font-size:15px;
+}
 
-    <br><br>
+.notice-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:35px;
+    backdrop-filter:blur(20px);
+}
 
-    <button type="submit">
-        Publish Notice
-    </button>
+.form-group{
+    margin-bottom:20px;
+}
 
-</form>
+.form-label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:white;
+}
+
+.form-input,
+.form-textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#0f172a;
+    color:white;
+    font-size:15px;
+}
+
+.form-input:focus,
+.form-textarea:focus{
+    border:1px solid #3b82f6;
+}
+
+.form-textarea{
+    min-height:180px;
+    resize:vertical;
+}
+
+.submit-btn{
+    background:linear-gradient(
+        135deg,
+        #4f46e5,
+        #06b6d4
+    );
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(79,70,229,0.4);
+}
+
+.notice-icon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+</style>
+
+<div class="notice-page">
+
+<div class="notice-header">
+
+    <div class="notice-icon">📢</div>
+
+    <h1>Publish New Notice</h1>
+
+    <p>
+        Share announcements, exam schedules,
+        events and important updates with students.
+    </p>
+
+</div>
+
+<div class="notice-card">
+
+    <form method="POST">
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Notice Title
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                class="form-input"
+                placeholder="Enter notice title"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Notice Message
+            </label>
+
+            <textarea
+                name="message"
+                class="form-textarea"
+                placeholder="Write your notice here..."
+                required></textarea>
+
+        </div>
+
+        <button
+            type="submit"
+            class="submit-btn">
+
+            🚀 Publish Notice
+
+        </button>
+
+    </form>
+
+</div>
+
+</div>
 
 {% endblock %}

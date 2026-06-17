@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Quiz Result
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.result-wrapper{
+    max-width:850px;
+    margin:auto;
+}
+
+.result-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    backdrop-filter:blur(20px);
+}
+
+.result-icon{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.result-title{
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.result-subtitle{
+    color:#94a3b8;
+    margin-bottom:30px;
+}
+
+.score-box{
+    background:#1e293b;
+    border-radius:20px;
+    padding:25px;
+    margin:25px 0;
+}
+
+.score-number{
+    font-size:50px;
+    font-weight:700;
+}
+
+.score-text{
+    color:#94a3b8;
+}
+
+.correct-box{
+    background:rgba(34,197,94,0.15);
+    border:1px solid rgba(34,197,94,0.3);
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+.wrong-box{
+    background:rgba(239,68,68,0.15);
+    border:1px solid rgba(239,68,68,0.3);
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+.answer-box{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.action-btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 25px;
+    border-radius:12px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    background:linear-gradient(
+        135deg,
+        #4f46e5,
+        #06b6d4
+    );
+}
+
+.action-btn:hover{
+    opacity:0.9;
+}
+
+</style>
+
+<div class="result-wrapper">
+
+<div class="result-card">
+
+{% if score == 1 %}
+
+    <div class="result-icon">🎉</div>
+
+    <div class="result-title">
+        Correct Answer!
+    </div>
+
+    <div class="result-subtitle">
+        Excellent work. You answered correctly.
+    </div>
+
+    <div class="score-box">
+        <div class="score-number">1 / 1</div>
+        <div class="score-text">Quiz Score</div>
+    </div>
+
+    <div class="correct-box">
+        ✅ Congratulations! Your answer was correct.
+    </div>
+
+{% else %}
+
+    <div class="result-icon">❌</div>
+
+    <div class="result-title">
+        Incorrect Answer
+    </div>
+
+    <div class="result-subtitle">
+        Better luck next time. Keep practicing.
+    </div>
+
+    <div class="score-box">
+        <div class="score-number">0 / 1</div>
+        <div class="score-text">Quiz Score</div>
+    </div>
+
+    <div class="wrong-box">
+
+        Incorrect Answer
+
+        <div class="answer-box">
+            Correct Answer:
+            <strong>{{ quiz.answer }}</strong>
+        </div>
+
+    </div>
+
+{% endif %}
+
+<a href="/student-quizzes"
+   class="action-btn">
+
+   📝 Back to Quizzes
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

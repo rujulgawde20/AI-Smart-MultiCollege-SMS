@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Quiz
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.page-header{
+    margin-bottom:30px;
+}
+
+.page-header h1{
+    font-size:32px;
+    font-weight:700;
+    color:white;
+}
+
+.page-header p{
+    color:#94a3b8;
+    margin-top:8px;
+}
+
+.quiz-card{
+    max-width:800px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(20px);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#e2e8f0;
+}
+
+.form-control{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#0f172a;
+    color:white;
+    font-size:15px;
+}
+
+.form-control:focus{
+    outline:none;
+    border:1px solid #3b82f6;
+}
+
+.update-btn{
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    border:none;
+    padding:14px 25px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.update-btn:hover{
+    opacity:0.9;
+}
+
+</style>
+
+<div class="page-header">
+    <h1>✏️ Edit Quiz</h1>
+    <p>Update quiz details and save your changes.</p>
+</div>
+
+<div class="quiz-card">
+
+<form method="POST">
+
+<div class="form-group">
+    <label>Quiz Title</label>
+    <input type="text"
+           name="title"
+           class="form-control"
+           value="{{ quiz.title }}"
+           required>
+</div>
+
+<div class="form-group">
+    <label>Question</label>
+    <input type="text"
+           name="question"
+           class="form-control"
+           value="{{ quiz.question }}"
+           required>
+</div>
+
+<div class="form-group">
+    <label>Option 1</label>
+    <input type="text"
+           name="option1"
+           class="form-control"
+           value="{{ quiz.option1 }}"
+           required>
+</div>
+
+<div class="form-group">
+    <label>Option 2</label>
+    <input type="text"
+           name="option2"
+           class="form-control"
+           value="{{ quiz.option2 }}"
+           required>
+</div>
+
+<div class="form-group">
+    <label>Option 3</label>
+    <input type="text"
+           name="option3"
+           class="form-control"
+           value="{{ quiz.option3 }}"
+           required>
+</div>
+
+<div class="form-group">
+    <label>Option 4</label>
+    <input type="text"
+           name="option4"
+           class="form-control"
+           value="{{ quiz.option4 }}"
+           required>
+</div>
+
+<div class="form-group">
+    <label>Correct Answer</label>
+    <input type="text"
+           name="answer"
+           class="form-control"
+           value="{{ quiz.answer }}"
+           required>
+</div>
+
+<button type="submit" class="update-btn">
+    💾 Update Quiz
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
