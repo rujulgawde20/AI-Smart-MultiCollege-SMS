@@ -20,12 +20,24 @@ dash_bp = Blueprint('dash', __name__)
 
 @dash_bp.route('/student')
 def student():
-    return render_template('student.html')
+
+    notices = Notice.query.order_by(Notice.id.desc()).limit(5).all()
+
+    return render_template(
+        'student.html',
+        notices=notices
+    )
 
 
 @dash_bp.route('/teacher')
 def teacher():
-    return render_template('teacher.html')
+
+    notices = Notice.query.order_by(Notice.id.desc()).all()
+
+    return render_template(
+        'teacher.html',
+        notices=notices
+    )
 
 
 @dash_bp.route('/admin')
@@ -36,12 +48,13 @@ def admin():
     total_teachers = User.query.filter_by(role='teacher').count()
 
     total_admins = User.query.filter_by(role='admin').count()
-
+    active_notices = Notice.query.count()
     return render_template(
         'admin.html',
         total_students=total_students,
         total_teachers=total_teachers,
-        total_admins=total_admins
+        total_admins=total_admins,
+        active_notices=active_notices
     )
 
 
@@ -196,7 +209,7 @@ def delete_student(id):
     return redirect('/students')
 
 # =========================
-# VIEW And Delete TEACHERS Route
+# VIEW And Delete TEACHERS Route AND Quizzes and Results and Leaderboard
 # =========================
 
 
@@ -219,6 +232,20 @@ def delete_teacher(id):
     db.session.commit()
 
     return redirect('/teachers')
+
+@dash_bp.route('/teacher-quizzes')
+def teacher_quizzes():
+    return render_template('view_quizzes.html')
+
+
+@dash_bp.route('/teacher-results')
+def teacher_results():
+    return render_template('results.html')
+
+
+@dash_bp.route('/teacher-leaderboard')
+def teacher_leaderboard():
+    return render_template('leaderboard.html')
 
 # =========================
 # VIEW And Delete NOTICES Route
@@ -345,11 +372,12 @@ def view_quizzes():
 
     quizzes = Quiz.query.all()
 
+    print("TOTAL QUIZZES =", len(quizzes))
+
     return render_template(
         'quizzes.html',
         quizzes=quizzes
     )
-
 #=========================
 # EDIT QUIZ
 #=========================
@@ -459,7 +487,6 @@ def leaderboard():
 # =========================
 # AI QUIZ GENERATOR
 # =========================
-
 @dash_bp.route('/ai-quiz', methods=['GET', 'POST'])
 def ai_quiz():
 
@@ -479,7 +506,7 @@ B. ...
 C. ...
 D. ...
 
-Answer: ...
+Answer: A
 """
 
         response = client.chat.completions.create(
@@ -493,10 +520,70 @@ Answer: ...
         )
 
         quiz_text = response.choices[0].message.content
+        print(quiz_text)
 
-        return render_template(
-            'ai_result.html',
-            quiz_text=quiz_text
+        lines = quiz_text.split("\n")
+
+        question = ""
+        option1 = ""
+        option2 = ""
+        option3 = ""
+        option4 = ""
+        answer = ""
+
+        for line in lines:
+
+            line = line.strip()
+
+            if line.startswith("Question:"):
+                question = line.replace("Question:", "").strip()
+
+            elif line.startswith("A."):
+                option1 = line.replace("A.", "").strip()
+
+            elif line.startswith("B."):
+                option2 = line.replace("B.", "").strip()
+
+            elif line.startswith("C."):
+                option3 = line.replace("C.", "").strip()
+
+            elif line.startswith("D."):
+                option4 = line.replace("D.", "").strip()
+
+            elif line.startswith("Answer:"):
+
+                correct = line.replace("Answer:", "").strip()
+
+                if correct.startswith("A"):
+                    answer = option1
+
+                elif correct.startswith("B"):
+                    answer = option2
+
+                elif correct.startswith("C"):
+                    answer = option3
+
+                elif correct.startswith("D"):
+                    answer = option4
+
+                else:
+                    answer = correct
+
+        quiz = Quiz(
+            title=topic,
+            question=question,
+            option1=option1,
+            option2=option2,
+            option3=option3,
+            option4=option4,
+            answer=answer,
+            college_id=1,
+            branch_id=1
         )
+        print("Question:", question)
+        db.session.add(quiz)
+        db.session.commit()
+        print("TOTAL QUIZZES:", Quiz.query.count())
+        return redirect('/view-quizzes')
 
     return render_template('ai_quiz.html')

@@ -25,11 +25,13 @@ Admin Dashboard
 
 .card h3{
     color:#94a3b8;
+    margin:0;
 }
 
 .card h1{
     margin-top:10px;
     font-size:35px;
+    color:white;
 }
 
 .actions{
@@ -56,6 +58,7 @@ Admin Dashboard
     text-decoration:none;
     font-size:18px;
     font-weight:bold;
+    display:block;
 }
 
 </style>
@@ -63,6 +66,8 @@ Admin Dashboard
 <h1>🏫 College Admin Dashboard</h1>
 
 <br>
+
+<!-- STATS CARDS -->
 
 <div class="stats">
 
@@ -88,92 +93,69 @@ Admin Dashboard
 
     <div class="card">
         <h3>Active Notices</h3>
-        <h1>12</h1>
+        <h1>{{ active_notices }}</h1>
     </div>
 
 </div>
 
+<!-- ACTION BUTTONS -->
+
 <div class="actions">
 
     <div class="action">
-        <a href="/add-student">
-            ➕ Add Student
-        </a>
+        <a href="/add-student">➕ Add Student</a>
     </div>
 
     <div class="action">
-        <a href="/students">
-            👨‍🎓 View Students
-        </a>
+        <a href="/students">👨‍🎓 View Students</a>
     </div>
 
     <div class="action">
-    <a href="/add-teacher">
-        👨‍🏫 Add Teacher
-    </a>
+        <a href="/add-teacher">👨‍🏫 Add Teacher</a>
     </div>
 
     <div class="action">
-    <a href="/teachers">
-        👨‍🏫 View Teachers
-    </a>
+        <a href="/teachers">👨‍🏫 View Teachers</a>
     </div>
 
     <div class="action">
-       <a href="/notices">
-            📢 Notices
-       </a>
+        <a href="/add-notice">📢 Add Notices</a>
     </div>
 
     <div class="action">
-        <a <button onclick="window.location.href='/upload-notes'"
-        class="action-btn">
-    📚 Upload Notes
-       </button>
-        </a>
+        <a href="/notices">📢 Notices</a>
     </div>
 
     <div class="action">
-        <a href="/notes">
-            📖 View Notes
-        </a>
+        <a href="/upload-notes">📚 Upload Notes</a>
     </div>
 
     <div class="action">
-    <a href="/add-quiz">
-        📝 Add Quiz
-    </a>
+        <a href="/notes">📖 View Notes</a>
     </div>
 
     <div class="action">
-    <a href="/view-quizzes">
-        📋 View Quizzes
-    </a>
+        <a href="/add-quiz">📝 Add Quiz</a>
     </div>
 
     <div class="action">
-    <a href="/results">
-        📊 Quiz Results
-    </a>
+        <a href="/view-quizzes">📋 View Quizzes</a>
     </div>
 
     <div class="action">
-    <a href="/leaderboard">
-        🏆 Leaderboard
-    </a>
+        <a href="/results">📊 Quiz Results</a>
     </div>
 
-     <div class="action">
-     <a href="/ai-quiz">
-        🤖 AI Quiz Generator
-    </a>
-    </div>
-    
-    
     <div class="action">
-        <a href="#">
-            📊 Analytics
-        </a>
+        <a href="/leaderboard">🏆 Leaderboard</a>
+    </div>
+
+    <div class="action">
+        <a href="/ai-quiz">🤖 AI Quiz Generator</a>
+    </div>
+
+    <div class="action">
+        <a href="#">📊 Analytics</a>
     </div>
 
 </div>

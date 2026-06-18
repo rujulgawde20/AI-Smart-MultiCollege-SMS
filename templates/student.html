@@ -229,18 +229,36 @@ Student Dashboard
         <h2>📢 Notices</h2>
 
         <br>
+        <div class="notice-box">
 
-        <div class="notice">
-            DBMS Quiz Tomorrow
+            {% for notice in notices %}
+        <div class="notice-item" style="
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        ">
+
+            <div style="
+            font-size:18px;
+            font-weight:600;
+            color:white;
+            margin-bottom:8px;
+            ">
+                {{ notice.title }}
+            </div>
+
+            <div style="
+                color:#94a3b8;
+                font-size:14px;
+            ">
+                {{ notice.message }}
+            </div>
+
         </div>
 
-        <div class="notice">
-            AI Workshop Registration Open
-        </div>
-
-        <div class="notice">
-            Project Review Next Week
-        </div>
+        {% endfor %}
 
     </div>
 

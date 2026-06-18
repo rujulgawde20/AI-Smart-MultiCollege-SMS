@@ -30,8 +30,9 @@ Attempt Quiz
     background:rgba(255,255,255,0.05);
     border:1px solid rgba(255,255,255,0.08);
     border-radius:20px;
-    padding:30px;
+    padding:35px;
     backdrop-filter:blur(20px);
+    max-width:900px;
 }
 
 .question-box{
@@ -41,11 +42,17 @@ Attempt Quiz
 }
 
 .option{
+    display:block;
+    width:100%;
     background:#1e293b;
-    padding:15px;
+    padding:18px;
     border-radius:12px;
     margin-bottom:15px;
     transition:0.3s;
+    line-height:1.7;
+    cursor:pointer;
+    word-wrap:break-word;
+    white-space:normal;
 }
 
 .option:hover{
@@ -99,30 +106,31 @@ Attempt Quiz
 </div>
 
 <label class="option">
-    <input type="radio"
-           name="answer"
-           value="{{ quiz.option1 }}">
+    <input
+        type="radio"
+        name="answer"
+        value="{{ quiz.option1 }}"
+        required>
+
+    <strong>A.</strong>
     {{ quiz.option1 }}
 </label>
 
 <label class="option">
-    <input type="radio"
-           name="answer"
-           value="{{ quiz.option2 }}">
+    <input type="radio" name="answer" value="{{ quiz.option2 }}">
+    <strong>B.</strong>
     {{ quiz.option2 }}
 </label>
 
 <label class="option">
-    <input type="radio"
-           name="answer"
-           value="{{ quiz.option3 }}">
+    <input type="radio" name="answer" value="{{ quiz.option3 }}">
+    <strong>C.</strong>
     {{ quiz.option3 }}
 </label>
 
 <label class="option">
-    <input type="radio"
-           name="answer"
-           value="{{ quiz.option4 }}">
+    <input type="radio" name="answer" value="{{ quiz.option4 }}">
+    <strong>D.</strong>
     {{ quiz.option4 }}
 </label>
 
