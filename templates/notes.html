@@ -111,29 +111,29 @@ Notes Library
 
 <div class="note-card">
 
-<div class="note-title">
-    {{ note.title }}
-</div>
+    <div class="note-title">
+        {{ note.title }}
+    </div>
 
-<div class="note-info">
-    Uploaded Study Material
-</div>
+    <div class="note-info">
+        Uploaded Study Material
+    </div>
 
-<div class="btn-group">
+    <div class="btn-group">
 
-    <a href="/static/uploads/{{ note.file }}"
-       target="_blank"
-       class="open-btn">
-       📄 Open Notes
-    </a>
+        <a href="/static/uploads/{{ note.file }}"
+           download
+           class="open-btn">
+           📥 Download Notes
+        </a>
 
-    <a href="/delete-note/{{ note.id }}"
-       class="delete-btn"
-       onclick="return confirm('Are you sure you want to delete this note?')">
-       🗑 Delete
-    </a>
+        <a href="/delete-note/{{ note.id }}"
+           class="delete-btn"
+           onclick="return confirm('Are you sure you want to delete this note?')">
+           🗑 Delete
+        </a>
 
-</div>
+    </div>
 
 </div>
 

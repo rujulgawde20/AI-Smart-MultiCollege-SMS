@@ -98,22 +98,17 @@ Teacher Dashboard
 
 <div class="card">
     <h3>Total Students</h3>
-    <h1>240</h1>
+    <h1>{{ total_students }}</h1>
 </div>
 
 <div class="card">
-    <h3>Assignments</h3>
-    <h1>18</h1>
+    <h3>Quizzes</h3>
+    <h1>{{ total_quizzes }}</h1>
 </div>
 
 <div class="card">
-    <h3>Classes Today</h3>
-    <h1>5</h1>
-</div>
-
-<div class="card">
-    <h3>Average Result</h3>
-    <h1>86%</h1>
+    <h3> Results</h3>
+    <h1>{{ total_results }}</h1>
 </div>
 
 </div>
@@ -164,7 +159,17 @@ Teacher Dashboard
 
 <div class="action-grid">
 
-<div class="action">📚 Notes</div>
+<div class="action">
+    <a href="/upload-notes">
+        📚 Upload Notes
+    </a>
+</div>
+
+<div class="action">
+    <a href="/teacher-notes">
+        📚 Notes
+    </a>
+</div>
 
 <div class="action">
     <a href="/view-quizzes">
@@ -184,9 +189,11 @@ Teacher Dashboard
     </a>
 </div>
 
-<div class="action">📝 Assignments</div>
-
-<div class="action">📊 Results</div>
+<div class="action">
+    <a href="/assignments">
+        📝 Assignments
+    </a>
+</div>
 
 <div class="action">📅 Attendance</div>
 

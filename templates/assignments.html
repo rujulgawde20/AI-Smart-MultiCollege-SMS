@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.add-btn{
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+.add-btn:hover{
+    opacity:0.9;
+}
+
+.assignment-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.assignment-title{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.assignment-date{
+    color:#94a3b8;
+    margin-top:10px;
+}
+
+.assignment-desc{
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+.action-btn{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    padding:8px 15px;
+    border-radius:10px;
+    margin-right:10px;
+}
+
+.edit-btn{
+    background:#2563eb;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+
+.empty{
+    text-align:center;
+    padding:40px;
+    color:#94a3b8;
+}
+
+</style>
+
+<div class="page-header">
+
+<h1>📋 Assignments</h1>
+
+<a href="/add-assignment" class="add-btn">
+    ➕ Add Assignment
+</a>
+
+</div>
+
+{% if assignments %}
+
+{% for assignment in assignments %}
+
+<div class="assignment-card">
+
+    <div class="assignment-title">
+        {{ assignment.title }}
+    </div>
+
+    <div class="assignment-date">
+        Due Date: {{ assignment.due_date }}
+    </div>
+
+    <div class="assignment-desc">
+        {{ assignment.description }}
+    </div>
+    
+    {% if assignment.file_name %} 
+    <div class="assignment-date">
+        File: {{ assignment.file_name }}
+    </div>
+    {% endif %}
+
+    <a href="/download-assignment/{{ assignment.file_name }}"
+        class="action-btn download-btn">
+        📥 Download File
+    </a>
+
+    <a href="/edit-assignment/{{ assignment.id }}" class="action-btn edit-btn">
+        ✏️ Edit
+    </a>
+
+    <a href="/delete-assignment/{{ assignment.id }}" class="action-btn delete-btn"
+       onclick="return confirm('Delete this assignment?')">
+        🗑 Delete
+    </a>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+    No assignments created yet.
+</div>
+{% endif %}
+
+{% endblock %}

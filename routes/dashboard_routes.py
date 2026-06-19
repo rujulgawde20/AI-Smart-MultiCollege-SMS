@@ -1,9 +1,12 @@
 from flask import Blueprint, render_template, request, redirect
-from models import User,Notice,Note,Quiz,Result
+from models import User,Notice,Note,Quiz,Result,Assignment
 from extensions import db, bcrypt
 from werkzeug.utils import secure_filename
 from groq import Groq
 from dotenv import load_dotenv
+from werkzeug.utils import secure_filename
+
+from flask import send_from_directory
 import os
 load_dotenv()
 print(os.getenv("GROQ_API_KEY"))
@@ -34,9 +37,18 @@ def teacher():
 
     notices = Notice.query.order_by(Notice.id.desc()).all()
 
+    total_students = User.query.filter_by(role='student').count()
+
+    total_quizzes = Quiz.query.count()
+
+    total_results = Result.query.count()
+
     return render_template(
         'teacher.html',
-        notices=notices
+        notices=notices,
+        total_students=total_students,
+        total_quizzes=total_quizzes,
+        total_results=total_results
     )
 
 
@@ -64,7 +76,7 @@ def superadmin():
 
 
 # =========================
-# ADD STUDENT AND VIEW QUIZZES
+# ADD STUDENT AND VIEW QUIZZES AND ASSIGNMENTS
 # =========================
 
 @dash_bp.route('/add-student', methods=['GET', 'POST'])
@@ -101,6 +113,16 @@ def student_quizzes():
         'student_quizzes.html',
         quizzes=quizzes
     )
+
+@dash_bp.route('/student-assignments')
+def student_assignments():
+
+    assignments = Assignment.query.all()
+
+    return render_template(
+        'student_assignments.html',
+        assignments=assignments
+    )
 # =========================
 # ADD TEACHER
 # =========================
@@ -128,16 +150,11 @@ def add_teacher():
 
         return redirect('/teachers')
 
-    return render_template('add_teacher.html')
-
-@dash_bp.route('/teachers')
-def teachers():
-
-    teachers = User.query.filter_by(role='teacher').all()
+    total_teachers = User.query.filter_by(role='teacher').count()
 
     return render_template(
-        'teachers.html',
-        teachers=teachers
+        'add_teacher.html',
+        total_teachers=total_teachers
     )
 
 # =========================
@@ -184,7 +201,7 @@ def edit_notice(id):
         notice=notice
     )
 # =========================
-# VIEW And Delete ALL STUDENTS
+# VIEW And Delete ALL STUDENTS AND Note Route
 # =========================
 
 @dash_bp.route('/students')
@@ -208,9 +225,19 @@ def delete_student(id):
 
     return redirect('/students')
 
-# =========================
-# VIEW And Delete TEACHERS Route AND Quizzes and Results and Leaderboard
-# =========================
+@dash_bp.route('/student-notes')
+def student_notes():
+
+    notes = Note.query.all()
+
+    return render_template(
+        'notes.html',
+        notes=notes
+    )
+
+# ====================================================================================================
+# VIEW And Delete TEACHERS Route AND Quizzes and Results and Leaderboard AND Notes 
+# ====================================================================================================
 
 
 @dash_bp.route('/teachers')
@@ -247,6 +274,49 @@ def teacher_results():
 def teacher_leaderboard():
     return render_template('leaderboard.html')
 
+@dash_bp.route('/teacher-notes')
+def teacher_notes():
+
+    notes = Note.query.all()
+
+    return render_template(
+        'notes.html',
+        notes=notes
+    )
+
+@dash_bp.route('/teacher-upload-notes', methods=['GET', 'POST'])
+def teacher_upload_notes():
+
+    if request.method == 'POST':
+
+        title = request.form['title']
+
+        uploaded_file = request.files['file']
+
+        if uploaded_file:
+
+            filename = uploaded_file.filename
+
+            uploaded_file.save(
+                os.path.join(
+                    'static/uploads',
+                    filename
+                )
+            )
+
+            note = Note(
+                title=title,
+                file=filename,
+                college_id=1,
+                branch_id=1
+            )
+
+            db.session.add(note)
+            db.session.commit()
+
+            return redirect('/notes')
+
+    return render_template('teacher_upload_notes.html')
 # =========================
 # VIEW And Delete NOTICES Route
 # =========================
@@ -587,3 +657,184 @@ Answer: A
         return redirect('/view-quizzes')
 
     return render_template('ai_quiz.html')
+
+#---------------------
+# Analytics Route
+#---------------------
+@dash_bp.route('/analytics')
+def analytics():
+
+    total_students = User.query.filter_by(role='student').count()
+    total_teachers = User.query.filter_by(role='teacher').count()
+    total_quizzes = Quiz.query.count()
+    total_notices = Notice.query.count()
+
+    total_attempts = Result.query.count()
+
+    highest_result = Result.query.order_by(Result.score.desc()).first()
+
+    if highest_result:
+        highest_score = highest_result.score
+        top_student = highest_result.student_name
+    else:
+        highest_score = 0
+        top_student = "N/A"
+
+    all_results = Result.query.all()
+
+    if all_results:
+        average_score = round(
+            sum(r.score for r in all_results) / len(all_results),
+            2
+        )
+    else:
+        average_score = 0
+
+    return render_template(
+        'analytics.html',
+        total_students=total_students,
+        total_teachers=total_teachers,
+        total_quizzes=total_quizzes,
+        total_notices=total_notices,
+        total_attempts=total_attempts,
+        highest_score=highest_score,
+        average_score=average_score,
+        top_student=top_student
+    )
+
+#---------------------
+# QUERRY Assignment Route AND ADD ASSIGNMENT AND DOWNLOAD,EDIT,DELETE ASSIGNMENT
+#---------------------
+@dash_bp.route('/assignments')
+def assignments():
+
+    assignments = Assignment.query.order_by(
+        Assignment.id.desc()
+    ).all()
+
+    return render_template(
+        'assignments.html',
+        assignments=assignments
+    )
+
+@dash_bp.route('/add-assignment', methods=['GET', 'POST'])
+def add_assignment():
+
+    if request.method == 'POST':
+
+        print("POST HIT")
+
+        title = request.form['title']
+        description = request.form['description']
+        due_date = request.form['due_date']
+
+        print(title)
+
+        file = request.files.get('assignment_file')
+
+        filename = None
+
+        if file and file.filename:
+
+            filename = secure_filename(file.filename)
+
+            upload_folder = os.path.join('static', 'uploads')
+
+            os.makedirs(upload_folder, exist_ok=True)
+
+            file.save(
+                os.path.join(
+                    upload_folder,
+                    filename
+                )
+            )
+
+        assignment = Assignment(
+            title=title,
+            description=description,
+            due_date=due_date,
+            file_name=filename
+        )
+
+        db.session.add(assignment)
+        db.session.commit()
+
+        print("SAVED")
+
+        return redirect('/assignments')
+
+    return render_template('add_assignment.html')
+
+@dash_bp.route('/download-assignment/<filename>')
+def download_assignment(filename):
+
+    return send_from_directory(
+        'static/uploads',
+        filename,
+        as_attachment=True
+    )
+
+@dash_bp.route('/edit-assignment/<int:id>', methods=['GET', 'POST'])
+def edit_assignment(id):
+
+    assignment = Assignment.query.get_or_404(id)
+
+    if request.method == 'POST':
+
+        assignment.title = request.form['title']
+        assignment.description = request.form['description']
+        assignment.due_date = request.form['due_date']
+
+        file = request.files.get('assignment_file')
+
+        if file and file.filename:
+
+            filename = secure_filename(file.filename)
+
+            upload_folder = os.path.join(
+                'static',
+                'uploads'
+            )
+
+            os.makedirs(upload_folder, exist_ok=True)
+
+            file.save(
+                os.path.join(
+                    upload_folder,
+                    filename
+                )
+            )
+
+            assignment.file_name = filename
+
+        db.session.commit()
+
+        return redirect('/assignments')
+
+    return render_template(
+        'edit_assignment.html',
+        assignment=assignment
+    )
+
+@dash_bp.route('/delete-assignment/<int:id>')
+def delete_assignment(id):
+
+    assignment = Assignment.query.get_or_404(id)
+
+    db.session.delete(assignment)
+    db.session.commit()
+
+    return redirect('/assignments')
+
+@dash_bp.route('/delete-assignment-file/<int:id>')
+def delete_assignment_file(id):
+
+    assignment = Assignment.query.get_or_404(id)
+
+    assignment.file_name = None
+
+    db.session.commit()
+
+    return redirect(
+        f'/edit-assignment/{id}'
+    )

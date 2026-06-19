@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Teacher Upload Notes
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.upload-container{
+    max-width:700px;
+    margin:auto;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:20px;
+    padding:40px;
+}
+
+.upload-title{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.upload-subtitle{
+    color:#94a3b8;
+    margin-bottom:30px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-control{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:15px;
+}
+
+.form-control:focus{
+    outline:none;
+}
+
+.upload-btn{
+    width:100%;
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    transition:.3s;
+}
+
+.upload-btn:hover{
+    transform:translateY(-3px);
+}
+
+</style>
+
+<div class="upload-container">
+
+<h1 class="upload-title">📚 Upload Study Notes</h1>
+
+<p class="upload-subtitle">
+    Upload notes, PDFs, presentations, assignments and study materials for students.
+</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label>Note Title</label>
+        <input
+            type="text"
+            name="title"
+            class="form-control"
+            placeholder="Enter note title"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label>Upload File</label>
+        <input
+            type="file"
+            name="file"
+            class="form-control"
+            required
+        >
+    </div>
+
+    <button type="submit" class="upload-btn">
+        📤 Upload Note
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

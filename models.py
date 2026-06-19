@@ -81,3 +81,10 @@ class Notice(db.Model):
     message = db.Column(db.Text)
     college_id = db.Column(db.Integer)
     branch_id = db.Column(db.Integer)
+
+class Assignment(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200))
+    description = db.Column(db.Text)
+    due_date = db.Column(db.String(50))
+    file_name = db.Column(db.String(255))

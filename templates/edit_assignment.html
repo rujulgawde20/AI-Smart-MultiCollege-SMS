@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Assignment
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.form-container{
+    max-width:750px;
+    margin:auto;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:35px;
+    backdrop-filter:blur(20px);
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    margin-bottom:8px;
+}
+
+.page-title p{
+    color:#94a3b8;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:15px;
+}
+
+.form-group textarea{
+    height:140px;
+    resize:none;
+}
+
+.current-file{
+    margin-top:10px;
+    color:#94a3b8;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+}
+
+</style>
+
+<div class="form-container">
+
+<div class="page-title">
+    <h1>✏️ Edit Assignment</h1>
+    <p>Update assignment details and save changes.</p>
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label>Assignment Title</label>
+        <input
+            type="text"
+            name="title"
+            value="{{ assignment.title }}"
+            required>
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <textarea
+            name="description"
+            required>{{ assignment.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Due Date</label>
+        <input
+            type="date"
+            name="due_date"
+            value="{{ assignment.due_date }}"
+            required>
+    </div>
+
+    {% if assignment.file_name %}
+    <div class="current-file">
+        📎 Current File: {{ assignment.file_name }}
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+        <label>Replace Assignment File</label>
+
+        <input
+            type="file"
+            name="assignment_file">
+
+        <small style="color:#94a3b8;">
+            Upload a new file to replace the current one.
+        </small>
+    </div>
+
+    <a href="/delete-assignment-file/{{ assignment.id }}"
+        class="action-btn delete-btn">
+        🗑 Remove File
+    </a>
+
+    <br>
+
+    <button type="submit" class="submit-btn">
+        💾 Update Assignment
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}
