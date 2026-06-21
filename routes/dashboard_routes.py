@@ -1,10 +1,11 @@
-from flask import Blueprint, render_template, request, redirect
-from models import User,Notice,Note,Quiz,Result,Assignment
+from flask import Blueprint, render_template, request, redirect,jsonify,url_for,flash
+from models import User,Notice,Note,Quiz,Result,Assignment,Attendance
 from extensions import db, bcrypt
 from werkzeug.utils import secure_filename
 from groq import Groq
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
+from datetime import datetime
 
 from flask import send_from_directory
 import os
@@ -84,17 +85,24 @@ def add_student():
 
     if request.method == 'POST':
 
+        roll_no = request.form['roll_no']
         name = request.form['name']
         email = request.form['email']
         password = request.form['password']
+        branch_id = request.form['branch_id']
+        semester = request.form['semester']
+        division = request.form['division']
 
         student = User(
             name=name,
             email=email,
             password=bcrypt.generate_password_hash(password).decode('utf-8'),
+            roll_no=roll_no,
+            semester=semester,
+            division=division,
             role='student',
             college_id=1,
-            branch_id=1
+             branch_id=branch_id
         )
 
         db.session.add(student)
@@ -117,7 +125,9 @@ def student_quizzes():
 @dash_bp.route('/student-assignments')
 def student_assignments():
 
-    assignments = Assignment.query.all()
+    assignments = Assignment.query.order_by(
+        Assignment.id.desc()
+    ).all()
 
     return render_template(
         'student_assignments.html',
@@ -703,7 +713,7 @@ def analytics():
     )
 
 #---------------------
-# QUERRY Assignment Route AND ADD ASSIGNMENT AND DOWNLOAD,EDIT,DELETE ASSIGNMENT
+# QUERRY Assignment Route AND ADD ASSIGNMENT AND DOWNLOAD,EDIT,DELETE ASSIGNMENT 
 #---------------------
 @dash_bp.route('/assignments')
 def assignments():
@@ -837,4 +847,136 @@ def delete_assignment_file(id):
 
     return redirect(
         f'/edit-assignment/{id}'
+    )
+    
+#-------------------------
+# AI Chatbot Route AND ADD AI Route(Chatting)
+#-------------------------    
+
+@dash_bp.route('/ai-chat')
+def ai_chat():
+    return render_template('ai_chat.html')
+
+@dash_bp.route('/ask-ai', methods=['POST'])
+def ask_ai():
+
+    question = request.json['question']
+
+    response = client.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are Runati AI Study Assistant.
+
+Help college students with:
+
+* Programming
+* DBMS
+* Operating Systems
+* Computer Networks
+* Data Structures
+* Web Development
+* Projects
+* Assignments
+* Interview Preparation
+
+Return answers in clean HTML format.
+
+Rules:
+
+* Use <h3> for headings
+* Use <ul><li> for bullet points
+* Use <pre><code> for code examples
+* For programming questions provide complete code
+* For theory questions explain in simple language
+* For assignments provide detailed answers
+* Do NOT use Markdown
+* Do NOT use **bold**
+* Do NOT use ### headings
+* Keep answers clean and professional
+"""
+            },
+            {
+                "role": "user",
+                "content": question
+            }
+        ]
+    )
+
+    answer = response.choices[0].message.content
+
+    return jsonify({
+        "answer": answer
+    })
+
+#-------------------------------------------------------------------------
+#Attendance Route AND SAVE ATTENDANCE Route AND ATTENDANCE REPORT Route
+#----------------------------------------------------------------------
+@dash_bp.route('/attendance')
+def attendance():
+
+    students = User.query.filter_by(
+        role='student'
+    ).all()
+
+    return render_template(
+        'attendance.html',
+        students=students
+    )
+
+@dash_bp.route('/save-attendance', methods=['POST'])
+def save_attendance():
+    print("FORM DATA:")
+    print(request.form)
+    attendance_date = request.form.get('attendance_date')
+
+    print("DATE =", attendance_date)
+
+    for key, value in request.form.items():
+
+        if key.startswith('attendance_') and key != 'attendance_date':
+
+            student_id = int(key.split('_')[1])
+
+            status = value
+
+            attendance = Attendance(
+                student_id=student_id,
+                date=attendance_date,
+                status=status
+            )
+
+            db.session.add(attendance)
+
+    db.session.commit()
+
+    flash("Attendance Saved Successfully", "success")
+
+    return redirect(url_for('dash.attendance'))
+
+@dash_bp.route('/attendance-report')
+def attendance_report():
+
+    records = Attendance.query.order_by(
+        Attendance.date.desc()
+    ).all()
+
+    report_data = []
+
+    for record in records:
+
+        student = User.query.get(record.student_id)
+
+        report_data.append({
+            'roll_no': student.roll_no if student else 'N/A',
+            'name': student.name if student else 'Unknown',
+            'date': record.date,
+            'status': record.status
+        })
+
+    return render_template(
+        'attendance_report.html',
+        records=report_data
     )

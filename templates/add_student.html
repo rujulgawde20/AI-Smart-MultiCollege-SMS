@@ -19,7 +19,8 @@
             border-radius:15px;
         }
 
-        input,select{
+        input,
+        select{
             width:100%;
             padding:12px;
             margin-top:10px;
@@ -39,27 +40,67 @@
         }
     </style>
 </head>
+
 <body>
 
-<div class="card">
+    <div class="card">
 
-    <h2>Add Student</h2>
+        <h2>Add Student</h2>
 
-    <form method="POST">
+        <form method="POST">
 
-        <input type="text" name="name" placeholder="Student Name" required>
+            <input
+                type="text"
+                name="roll_no"
+                placeholder="Roll Number (e.g. CS101)"
+                required>
 
-        <input type="email" name="email" placeholder="Email" required>
+            <input
+                type="text"
+                name="name"
+                placeholder="Student Name"
+                required>
 
-        <input type="password" name="password" placeholder="Password" required>
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required>
 
-        <button type="submit">
-            Add Student
-        </button>
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required>
 
-    </form>
+            <select name="branch_id" required>
+                <option value="1">Computer Science</option>
+                <option value="2">Information Technology</option>
+                <option value="3">Electrical Engineering</option>
+            </select>
 
-</div>
+            <select name="semester">
+                <option>FY-Sem1</option>
+                <option>FY-Sem2</option>
+                <option>SY-Sem3</option>
+                <option>SY-Sem4</option>
+                <option>TY-Sem5</option>
+                <option>TY-Sem6</option>
+            </select>
+
+            <select name="division">
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+            </select>
+
+            <button type="submit">
+                Add Student
+            </button>
+
+        </form>
+
+    </div>
 
 </body>
 </html>

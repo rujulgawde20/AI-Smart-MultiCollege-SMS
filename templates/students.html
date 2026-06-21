@@ -4,6 +4,7 @@
     <title>Students List</title>
 
     <style>
+
         body{
             background:#0f172a;
             color:white;
@@ -15,17 +16,21 @@
             margin-bottom:20px;
         }
 
+        .table-card{
+            background:#1e293b;
+            border-radius:15px;
+            overflow:hidden;
+        }
+
         table{
             width:100%;
             border-collapse:collapse;
-            background:#1e293b;
-            border-radius:10px;
-            overflow:hidden;
         }
 
         th{
             background:#334155;
             padding:15px;
+            text-align:left;
         }
 
         td{
@@ -36,6 +41,17 @@
         tr:hover{
             background:#334155;
         }
+
+        a{
+            color:#ef4444;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        a:hover{
+            color:#f87171;
+        }
+
     </style>
 
 </head>
@@ -43,33 +59,58 @@
 
 <h1>🎓 Students List</h1>
 
+<div class="table-card">
+
 <table>
 
-<tr>
-    <th>ID</th>
-    <th>Name</th>
-    <th>Email</th>
-    <th>Role</th>
-    <th>Action</th>
-</tr>
+    <thead>
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Semester</th>
+            <th>Division</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+    </thead>
 
-{% for student in students %}
+    <tbody>
 
-<tr>
-    <td>{{ student.id }}</td>
-    <td>{{ student.name }}</td>
-    <td>{{ student.email }}</td>
-    <td>{{ student.role }}</td>
-    <td>
-        <a href="/delete-student/{{ student.id }}">
-            Delete
-        </a>
-    </td>
-</tr>
+    {% for student in students %}
 
-{% endfor %}
+        <tr>
+
+            <td>{{ student.roll_no }}</td>
+
+            <td>{{ student.name }}</td>
+
+            <td>{{ student.branch_id }}</td>
+
+            <td>{{ student.semester }}</td>
+
+            <td>{{ student.division }}</td>
+
+            <td>{{ student.email }}</td>
+
+            <td>{{ student.role }}</td>
+
+            <td>
+                <a href="/delete-student/{{ student.id }}">
+                    Delete
+                </a>
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
 
 </table>
+
+</div>
 
 </body>
 </html>

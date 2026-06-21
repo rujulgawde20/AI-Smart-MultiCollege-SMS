@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Attendance Management
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.page-title{
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    font-size:30px;
+    margin-bottom:5px;
+}
+
+.page-title p{
+    color:#9ca3af;
+}
+
+/* Filters */
+
+.filters{
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:20px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.filters select,
+.filters input{
+    background:#0f172a;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+}
+
+/* Summary Cards */
+
+.summary-cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.summary-card h2{
+    font-size:28px;
+    margin-bottom:5px;
+}
+
+.summary-card p{
+    color:#9ca3af;
+}
+
+.present{
+    color:#22c55e;
+}
+
+.absent{
+    color:#ef4444;
+}
+
+.late{
+    color:#f59e0b;
+}
+
+/* Attendance Table */
+
+.attendance-card{
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#111827;
+    padding:15px;
+    text-align:left;
+}
+
+td{
+    padding:15px;
+    border-top:1px solid #374151;
+}
+
+.status-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.status-btn{
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+    font-weight:600;
+}
+
+.attendance-options{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.attendance-options label{
+    cursor:pointer;
+    font-weight:600;
+}
+
+.present-option{
+    color:#22c55e;
+}
+
+.absent-option{
+    color:#ef4444;
+}
+
+.late-option{
+    color:#f59e0b;
+}
+
+.attendance-options input{
+    margin-right:5px;
+}
+
+/* Save Button */
+
+.save-section{
+    text-align:center;
+    margin-top:25px;
+}
+
+.save-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.save-btn:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+<div class="page-title">
+    <h1>📋 Attendance Management</h1>
+    <p>Mark and manage daily student attendance</p>
+</div>
+
+<!-- Filters -->
+<form method="POST" action="/save-attendance">
+
+<div class="filters">
+
+    <select name="branch">
+        <option>Computer Science</option>
+        <option>Information Technology</option>
+        <option>Electrical Engineering</option>
+    </select>
+
+
+    <select name="semester">
+
+    <option value="FY-Sem1">First Year - Semester 1</option>
+    <option value="FY-Sem2">First Year - Semester 2</option>
+
+    <option value="SY-Sem3">Second Year - Semester 3</option>
+    <option value="SY-Sem4">Second Year - Semester 4</option>
+
+    <option value="TY-Sem5">Third Year - Semester 5</option>
+    <option value="TY-Sem6">Third Year - Semester 6</option>
+
+    </select>
+
+    <select name="division">
+        <option>A</option>
+        <option>B</option>
+        <option>C</option>
+    </select>
+
+    <input
+        type="date"
+        name="attendance_date"
+        required>
+
+</div>
+
+<!-- Summary -->
+
+<div class="summary-cards">
+
+    <div class="summary-card">
+        <h2>{{ students|length }}</h2>
+        <p>Total Students</p>
+    </div>
+
+    <div class="summary-card">
+        <h2 class="present">
+            {{ present_count }}
+        </h2>
+        <p>Present</p>
+    </div>
+
+    <div class="summary-card">
+        <h2 class="absent">
+            {{ absent_count }}
+        </h2>
+        <p>Absent</p>
+    </div>
+
+    <div class="summary-card">
+        <h2 class="late">
+    {{ late_count }}
+</h2>
+        <p>Late</p>
+    </div>
+
+</div>
+
+<!-- Attendance Table -->
+
+<div class="attendance-card">
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Roll No</th>
+            <th>Student Name</th>
+            <th>Attendance</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for student in students %}
+
+    <tr>
+
+        <td>{{ student.id }}</td>
+
+        <td>{{ student.name }}</td>
+
+        <td>
+
+<div class="attendance-options">
+
+<label class="present-option">
+    <input
+        type="radio"
+        name="attendance_{{ student.id }}"
+        value="Present"
+        required>
+    🟢 Present
+</label>
+
+<label class="absent-option">
+    <input
+        type="radio"
+        name="attendance_{{ student.id }}"
+        value="Absent">
+    🔴 Absent
+</label>
+
+<label class="late-option">
+    <input
+        type="radio"
+        name="attendance_{{ student.id }}"
+        value="Late">
+    🟡 Late
+</label>
+
+</div>
+
+</td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+<div class="save-section">
+
+    <button
+        type="submit"
+        class="save-btn">
+
+        Save Attendance
+
+    </button>
+
+</div>
+
+</form>
+
+{% endblock %}

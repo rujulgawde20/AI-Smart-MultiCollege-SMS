@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Student Assignments
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.page-header{
+    margin-bottom:30px;
+}
+
+.assignment-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.assignment-title{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.assignment-date{
+    color:#94a3b8;
+    margin-top:10px;
+}
+
+.assignment-desc{
+    margin-top:15px;
+}
+
+.download-btn{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:10px;
+    background:#16a34a;
+}
+
+.empty{
+    text-align:center;
+    color:#94a3b8;
+    padding:50px;
+}
+
+</style>
+
+<div class="page-header">
+    <h1>📋 Assignments</h1>
+</div>
+
+{% if assignments %}
+
+{% for assignment in assignments %}
+
+<div class="assignment-card">
+
+<div class="assignment-title">
+    {{ assignment.title }}
+</div>
+
+<div class="assignment-date">
+    📅 Due Date: {{ assignment.due_date }}
+</div>
+
+<div class="assignment-desc">
+    {{ assignment.description }}
+</div>
+
+{% if assignment.file_name %}
+<a href="/static/uploads/{{ assignment.file_name }}"
+   class="download-btn"
+   download>
+   📥 Download Assignment
+</a>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+    No assignments available.
+</div>
+
+{% endif %}
+
+{% endblock %}

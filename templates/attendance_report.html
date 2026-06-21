@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Attendance Report
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.report-card{
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.page-title{
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    font-size:30px;
+    margin-bottom:5px;
+}
+
+.page-title p{
+    color:#9ca3af;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#111827;
+    padding:15px;
+    text-align:left;
+}
+
+td{
+    padding:15px;
+    border-top:1px solid #374151;
+}
+
+.present{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.absent{
+    color:#ef4444;
+    font-weight:bold;
+}
+
+.late{
+    color:#f59e0b;
+    font-weight:bold;
+}
+
+.filters{
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.filters input,
+.filters select{
+    background:#0f172a;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+}
+
+.filters button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+</style>
+
+<div class="page-title">
+    <h1>📊 Attendance Report</h1>
+    <p>View previously saved attendance records</p>
+</div>
+
+<div class="report-card">
+
+<table>
+    <div class="filters">
+
+<form method="GET" action="/attendance-report">
+
+    <select name="branch">
+        <option value="">All Branches</option>
+        <option>Computer Science</option>
+        <option>Information Technology</option>
+        <option>Electrical Engineering</option>
+    </select>
+
+    <select name="division">
+        <option value="">All Divisions</option>
+        <option>A</option>
+        <option>B</option>
+        <option>C</option>
+    </select>
+
+    <input
+        type="date"
+        name="date">
+
+    <button type="submit">
+        🔍 Search
+    </button>
+
+</form>
+
+</div>
+
+<thead>
+<tr>
+    <th>Student Roll-no</th>
+    <th>Student Name</th>
+    <th>Date</th>
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for record in records %}
+
+<tr>
+<td>
+    {{  record.roll_no }}
+</td>
+
+<td>
+    {{ record.name }}
+</td>
+
+<td>
+    {{ record.date }}
+</td>
+
+<td>
+
+{% if record.status == 'Present' %} <span class="present">🟢 Present</span>
+
+{% elif record.status == 'Absent' %} <span class="absent">🔴 Absent</span>
+
+{% else %} <span class="late">🟡 Late</span>
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
