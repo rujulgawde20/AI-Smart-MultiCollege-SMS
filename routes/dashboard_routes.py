@@ -32,26 +32,135 @@ def student():
         notices=notices
     )
 
-
 @dash_bp.route('/teacher')
 def teacher():
 
-    notices = Notice.query.order_by(Notice.id.desc()).all()
+    notices = Notice.query.order_by(
+        Notice.id.desc()
+    ).all()
 
-    total_students = User.query.filter_by(role='student').count()
+    total_students = User.query.filter_by(
+        role='student'
+    ).count()
 
     total_quizzes = Quiz.query.count()
 
     total_results = Result.query.count()
+
+    branch_id = request.args.get('branch_id')
+    semester = request.args.get('semester')
+    division = request.args.get('division')
+
+    students_query = User.query.filter_by(
+        role='student'
+    )
+
+    if branch_id:
+        students_query = students_query.filter_by(
+            branch_id=branch_id
+        )
+
+    if semester:
+        students_query = students_query.filter_by(
+            semester=semester
+        )
+
+    if division:
+        students_query = students_query.filter_by(
+            division=division
+        )
+
+    filtered_students = students_query.all()
+
+    # Computer Science
+
+    cs_a = User.query.filter_by(
+        role='student',
+        branch_id=1,
+        division='A'
+    ).count()
+
+    cs_b = User.query.filter_by(
+        role='student',
+        branch_id=1,
+        division='B'
+    ).count()
+
+    cs_c = User.query.filter_by(
+        role='student',
+        branch_id=1,
+        division='C'
+    ).count()
+
+    cs_total = cs_a + cs_b + cs_c
+
+    # Information Technology
+
+    it_a = User.query.filter_by(
+        role='student',
+        branch_id=2,
+        division='A'
+    ).count()
+
+    it_b = User.query.filter_by(
+        role='student',
+        branch_id=2,
+        division='B'
+    ).count()
+
+    it_c = User.query.filter_by(
+        role='student',
+        branch_id=2,
+        division='C'
+    ).count()
+
+    it_total = it_a + it_b + it_c
+
+    # Electrical Engineering
+
+    ee_a = User.query.filter_by(
+        role='student',
+        branch_id=3,
+        division='A'
+    ).count()
+
+    ee_b = User.query.filter_by(
+        role='student',
+        branch_id=3,
+        division='B'
+    ).count()
+
+    ee_c = User.query.filter_by(
+        role='student',
+        branch_id=3,
+        division='C'
+    ).count()
+
+    ee_total = ee_a + ee_b + ee_c
 
     return render_template(
         'teacher.html',
         notices=notices,
         total_students=total_students,
         total_quizzes=total_quizzes,
-        total_results=total_results
-    )
+        total_results=total_results,
+        filtered_students=filtered_students,
 
+        cs_a=cs_a,
+        cs_b=cs_b,
+        cs_c=cs_c,
+        cs_total=cs_total,
+
+        it_a=it_a,
+        it_b=it_b,
+        it_c=it_c,
+        it_total=it_total,
+
+        ee_a=ee_a,
+        ee_b=ee_b,
+        ee_c=ee_c,
+        ee_total=ee_total
+    )
 
 @dash_bp.route('/admin')
 def admin():
@@ -102,7 +211,7 @@ def add_student():
             division=division,
             role='student',
             college_id=1,
-             branch_id=branch_id
+            branch_id=branch_id
         )
 
         db.session.add(student)
@@ -141,18 +250,20 @@ def student_assignments():
 def add_teacher():
 
     if request.method == 'POST':
-
+        roll_no = request.form['roll_no']
         name = request.form['name']
         email = request.form['email']
         password = request.form['password']
+        branch_id = request.form['branch_id']
 
         teacher = User(
+            roll_no=roll_no,
             name=name,
             email=email,
             password=bcrypt.generate_password_hash(password).decode('utf-8'),
             role='teacher',
-            college_id=1,
-            branch_id=1
+            branch_id=branch_id,
+            college_id=1
         )
 
         db.session.add(teacher)
@@ -160,12 +271,7 @@ def add_teacher():
 
         return redirect('/teachers')
 
-    total_teachers = User.query.filter_by(role='teacher').count()
-
-    return render_template(
-        'add_teacher.html',
-        total_teachers=total_teachers
-    )
+    return render_template('add_teacher.html')
 
 # =========================
 # ADD and Edit NOTICE 
@@ -248,12 +354,12 @@ def student_notes():
 # ====================================================================================================
 # VIEW And Delete TEACHERS Route AND Quizzes and Results and Leaderboard AND Notes 
 # ====================================================================================================
-
-
 @dash_bp.route('/teachers')
-def view_teachers():
+def teachers():
 
-    teachers = User.query.filter_by(role='teacher').all()
+    teachers = User.query.filter_by(
+        role='teacher'
+    ).all()
 
     return render_template(
         'teachers.html',
@@ -917,9 +1023,22 @@ Rules:
 @dash_bp.route('/attendance')
 def attendance():
 
-    students = User.query.filter_by(
-        role='student'
-    ).all()
+    branch_id = request.args.get('branch_id')
+    semester = request.args.get('semester')
+    division = request.args.get('division')
+
+    query = User.query.filter_by(role='student')
+
+    if branch_id:
+        query = query.filter_by(branch_id=branch_id)
+
+    if semester:
+        query = query.filter_by(semester=semester)
+
+    if division:
+        query = query.filter_by(division=division)
+
+    students = query.all()
 
     return render_template(
         'attendance.html',
@@ -942,13 +1061,21 @@ def save_attendance():
 
             status = value
 
-            attendance = Attendance(
+            existing = Attendance.query.filter_by(
                 student_id=student_id,
-                date=attendance_date,
-                status=status
-            )
+                date=attendance_date
+            ).first()
 
-            db.session.add(attendance)
+            if existing:
+                existing.status = status
+            else:
+                attendance = Attendance(
+                    student_id=student_id,
+                    date=attendance_date,
+                    status=status
+                )
+
+                db.session.add(attendance)   
 
     db.session.commit()
 
@@ -958,6 +1085,12 @@ def save_attendance():
 
 @dash_bp.route('/attendance-report')
 def attendance_report():
+
+    roll_no = request.args.get('roll_no')
+    semester = request.args.get('semester')
+    division = request.args.get('division')
+    branch_id = request.args.get('branch_id')
+    attendance_date = request.args.get('attendance_date')
 
     records = Attendance.query.order_by(
         Attendance.date.desc()
@@ -969,14 +1102,55 @@ def attendance_report():
 
         student = User.query.get(record.student_id)
 
+        if not student:
+            continue
+
+        # Filters
+
+        if roll_no and roll_no.lower() not in student.roll_no.lower():
+            continue
+
+        if semester and student.semester != semester:
+            continue
+
+        if division and student.division != division:
+            continue
+
+        if branch_id and str(student.branch_id) != branch_id:
+            continue
+
+        if attendance_date and record.date != attendance_date:
+            continue
+
         report_data.append({
-            'roll_no': student.roll_no if student else 'N/A',
-            'name': student.name if student else 'Unknown',
+            'roll_no': student.roll_no,
+            'name': student.name,
             'date': record.date,
             'status': record.status
         })
 
+    total_records = len(report_data)
+
+    present_count = len([
+        r for r in report_data
+        if r['status'] == 'Present'
+    ])
+
+    absent_count = len([
+        r for r in report_data
+        if r['status'] == 'Absent'
+    ])
+
+    late_count = len([
+        r for r in report_data
+        if r['status'] == 'Late'
+    ])
+
     return render_template(
         'attendance_report.html',
-        records=report_data
+        records=report_data,
+        total_records=total_records,
+        present_count=present_count,
+        absent_count=absent_count,
+        late_count=late_count
     )

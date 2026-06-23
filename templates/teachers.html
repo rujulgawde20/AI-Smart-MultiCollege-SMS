@@ -6,37 +6,108 @@ Teachers
 
 {% block content %}
 
-<h1>👨‍🏫 Teachers List</h1>
+<style>
 
-<br>
+.page-title{
+    margin-bottom:25px;
+}
 
-<table style="width:100%;border-collapse:collapse;">
+.page-title h1{
+    font-size:30px;
+}
 
-    <tr style="background:#1e293b;">
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Role</th>
-        <th>Action</th>
-    </tr>
+.page-title p{
+    color:#9ca3af;
+}
 
-    {% for teacher in teachers %}
+.teacher-card{
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+}
 
-    <tr>
-        <td>{{ teacher.id }}</td>
-        <td>{{ teacher.name }}</td>
-        <td>{{ teacher.email }}</td>
-        <td>{{ teacher.role }}</td>
+table{
+    width:100%;
+    border-collapse:collapse;
+}
 
-        <td>
-            <a href="/delete-teacher/{{ teacher.id }}">
-                ❌ Delete
-            </a>
-        </td>
-    </tr>
+th{
+    background:#111827;
+    padding:15px;
+    text-align:left;
+}
 
-    {% endfor %}
+td{
+    padding:15px;
+    border-top:1px solid #374151;
+}
+
+tr:hover{
+    background:#334155;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+</style>
+
+<div class="page-title">
+    <h1>👨‍🏫 Teachers Management</h1>
+    <p>View and manage all teachers</p>
+</div>
+
+<div class="teacher-card">
+
+<table>
+
+<thead>
+<tr>
+    <th>Teacher ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Branch</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for teacher in teachers %}
+
+<tr>
+
+<td>{{ teacher.roll_no }}</td>
+
+<td>{{ teacher.name }}</td>
+
+<td>{{ teacher.email }}</td>
+
+<td>{{ teacher.branch_id }}</td>
+
+<td>
+    <a href="/delete-teacher/{{ teacher.id }}"
+       class="delete-btn">
+        Delete
+    </a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
 
 </table>
+
+</div>
 
 {% endblock %}
