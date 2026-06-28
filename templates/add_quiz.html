@@ -1,171 +1,69 @@
 {% extends 'base.html' %}
+{% block title %}Add Quiz{% endblock %}
+{% block page_name %}Add Quiz{% endblock %}
 
-{% block title %}
-Add Quiz
+{% block sidebar %}
+<div class="nav-section-label">Teacher</div>
+<a href="/teacher" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/view-quizzes" class="nav-link"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/add-quiz" class="nav-link active"><span class="nav-icon">➕</span> Add Quiz</a>
+<a href="/results" class="nav-link"><span class="nav-icon">📊</span> Results</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Teacher{% endblock %}
+
 {% block content %}
+<div style="max-width:720px;">
+  <div style="margin-bottom:24px;">
+    <div class="page-title">📝 Create New Quiz</div>
+    <div class="page-subtitle">Add a question with four options and mark the correct answer.</div>
+  </div>
 
-<style>
-
-.quiz-container{
-    max-width:900px;
-    margin:auto;
-}
-
-.quiz-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:25px;
-    padding:35px;
-    backdrop-filter:blur(20px);
-}
-
-.page-title{
-    font-size:32px;
-    font-weight:700;
-    margin-bottom:10px;
-}
-
-.page-subtitle{
-    color:#94a3b8;
-    margin-bottom:30px;
-}
-
-.form-group{
-    margin-bottom:20px;
-}
-
-.form-group label{
-    display:block;
-    margin-bottom:8px;
-    font-weight:600;
-}
-
-.form-control{
-    width:100%;
-    padding:14px;
-    border:none;
-    outline:none;
-    border-radius:12px;
-    background:#1e293b;
-    color:white;
-    font-size:15px;
-}
-
-textarea.form-control{
-    min-height:120px;
-    resize:vertical;
-}
-
-.submit-btn{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:12px;
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    color:white;
-    font-size:16px;
-    font-weight:600;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.submit-btn:hover{
-    transform:translateY(-3px);
-}
-
-.quiz-icon{
-    font-size:50px;
-    margin-bottom:15px;
-}
-
-</style>
-
-<div class="quiz-container">
-
-
-<div class="quiz-card">
-
-    <div class="quiz-icon">
-        📝
-    </div>
-
-    <h1 class="page-title">
-        Create New Quiz
-    </h1>
-
-    <p class="page-subtitle">
-        Add quiz questions for students and track their performance.
-    </p>
-
+  <div class="card">
     <form method="POST">
+      <div class="form-group">
+        <label>Quiz Title</label>
+        <input type="text" name="title" placeholder="e.g. Data Structures — Stacks & Queues" required>
+      </div>
+      <div class="form-group">
+        <label>Question</label>
+        <textarea name="question" rows="3" placeholder="Enter the quiz question..." required style="resize:vertical;"></textarea>
+      </div>
 
-        <div class="form-group">
-            <label>Quiz Title</label>
-            <input type="text"
-                   name="title"
-                   class="form-control"
-                   placeholder="Enter Quiz Title"
-                   required>
+      <hr class="divider">
+      <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;">Answer Options</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div class="form-group" style="margin:0;">
+          <label>Option A</label>
+          <input type="text" name="option1" placeholder="First option" required>
         </div>
-
-        <div class="form-group">
-            <label>Question</label>
-            <textarea name="question"
-                      class="form-control"
-                      placeholder="Enter Quiz Question"
-                      required></textarea>
+        <div class="form-group" style="margin:0;">
+          <label>Option B</label>
+          <input type="text" name="option2" placeholder="Second option" required>
         </div>
-
-        <div class="form-group">
-            <label>Option 1</label>
-            <input type="text"
-                   name="option1"
-                   class="form-control"
-                   required>
+        <div class="form-group" style="margin:0;">
+          <label>Option C</label>
+          <input type="text" name="option3" placeholder="Third option" required>
         </div>
-
-        <div class="form-group">
-            <label>Option 2</label>
-            <input type="text"
-                   name="option2"
-                   class="form-control"
-                   required>
+        <div class="form-group" style="margin:0;">
+          <label>Option D</label>
+          <input type="text" name="option4" placeholder="Fourth option" required>
         </div>
+      </div>
 
-        <div class="form-group">
-            <label>Option 3</label>
-            <input type="text"
-                   name="option3"
-                   class="form-control"
-                   required>
-        </div>
+      <div class="form-group">
+        <label>Correct Answer</label>
+        <input type="text" name="answer" placeholder="Type the exact correct answer" required>
+        <p style="font-size:11px;color:var(--muted);margin-top:5px;">Must match one of the options exactly.</p>
+      </div>
 
-        <div class="form-group">
-            <label>Option 4</label>
-            <input type="text"
-                   name="option4"
-                   class="form-control"
-                   required>
-        </div>
-
-        <div class="form-group">
-            <label>Correct Answer</label>
-            <input type="text"
-                   name="answer"
-                   class="form-control"
-                   placeholder="Enter Correct Answer"
-                   required>
-        </div>
-
-        <button type="submit" class="submit-btn">
-            🚀 Create Quiz
-        </button>
-
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">🚀 Create Quiz</button>
+        <a href="/view-quizzes" class="btn btn-secondary">Cancel</a>
+      </div>
     </form>
-
-</div>
-
+  </div>
 </div>
 {% endblock %}

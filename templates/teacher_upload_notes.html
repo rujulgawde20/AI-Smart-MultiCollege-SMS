@@ -1,113 +1,44 @@
 {% extends 'base.html' %}
+{% block title %}Upload Notes{% endblock %}
+{% block page_name %}Upload Notes{% endblock %}
 
-{% block title %}
-Teacher Upload Notes
+{% block sidebar %}
+<div class="nav-section-label">Teacher</div>
+<a href="/teacher" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/upload-notes" class="nav-link active"><span class="nav-icon">📤</span> Upload Notes</a>
+<a href="/teacher-notes" class="nav-link"><span class="nav-icon">📚</span> Notes Library</a>
+<div class="nav-section-label">Content</div>
+<a href="/view-quizzes" class="nav-link"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/assignments" class="nav-link"><span class="nav-icon">📋</span> Assignments</a>
+<a href="/attendance" class="nav-link"><span class="nav-icon">📅</span> Attendance</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Teacher{% endblock %}
+
 {% block content %}
+<div style="max-width:600px;">
+  <div style="margin-bottom:24px;">
+    <div class="page-title">📤 Upload Notes</div>
+    <div class="page-subtitle">Share study materials, PDFs and academic resources with students.</div>
+  </div>
 
-<style>
-
-.upload-container{
-    max-width:700px;
-    margin:auto;
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    backdrop-filter:blur(20px);
-    border-radius:20px;
-    padding:40px;
-}
-
-.upload-title{
-    font-size:32px;
-    margin-bottom:10px;
-}
-
-.upload-subtitle{
-    color:#94a3b8;
-    margin-bottom:30px;
-}
-
-.form-group{
-    margin-bottom:20px;
-}
-
-.form-group label{
-    display:block;
-    margin-bottom:8px;
-    font-weight:600;
-}
-
-.form-control{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    background:rgba(255,255,255,0.08);
-    color:white;
-    font-size:15px;
-}
-
-.form-control:focus{
-    outline:none;
-}
-
-.upload-btn{
-    width:100%;
-    border:none;
-    padding:15px;
-    border-radius:12px;
-    cursor:pointer;
-    font-size:16px;
-    font-weight:bold;
-    color:white;
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    transition:.3s;
-}
-
-.upload-btn:hover{
-    transform:translateY(-3px);
-}
-
-</style>
-
-<div class="upload-container">
-
-<h1 class="upload-title">📚 Upload Study Notes</h1>
-
-<p class="upload-subtitle">
-    Upload notes, PDFs, presentations, assignments and study materials for students.
-</p>
-
-<form method="POST" enctype="multipart/form-data">
-
-    <div class="form-group">
-        <label>Note Title</label>
-        <input
-            type="text"
-            name="title"
-            class="form-control"
-            placeholder="Enter note title"
-            required
-        >
-    </div>
-
-    <div class="form-group">
-        <label>Upload File</label>
-        <input
-            type="file"
-            name="file"
-            class="form-control"
-            required
-        >
-    </div>
-
-    <button type="submit" class="upload-btn">
-        📤 Upload Note
-    </button>
-
-</form>
-
+  <div class="card">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Notes Title</label>
+        <input type="text" name="title" placeholder="e.g. Data Structures - Unit 3" required>
+      </div>
+      <div class="form-group">
+        <label>Select File</label>
+        <input type="file" name="file" required style="padding:8px 14px;">
+        <p style="font-size:11px;color:var(--muted);margin-top:6px;">Supports PDF, DOCX, PPT and image files.</p>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">🚀 Upload Notes</button>
+        <a href="/teacher-notes" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
 </div>
-
 {% endblock %}

@@ -1,251 +1,224 @@
 {% extends 'base.html' %}
+{% block title %}AI Assistant{% endblock %}
+{% block page_name %}AI Assistant{% endblock %}
 
-{% block title %}
-Runati AI
+{% block sidebar %}
+<div class="nav-section-label">Student</div>
+<a href="/student" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/student-quizzes" class="nav-link"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/student-notes" class="nav-link"><span class="nav-icon">📚</span> Notes</a>
+<a href="/student-assignments" class="nav-link"><span class="nav-icon">📋</span> Assignments</a>
+<a href="/leaderboard" class="nav-link"><span class="nav-icon">🏆</span> Leaderboard</a>
+<a href="/ai-chat" class="nav-link active"><span class="nav-icon">🤖</span> AI Assistant</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Student{% endblock %}
+
 {% block content %}
-
 <style>
-
-.ai-wrapper{
-    height:calc(100vh - 100px);
-    display:flex;
-    flex-direction:column;
-    background:#081225;
-    border-radius:20px;
-    overflow:hidden;
+.chat-shell {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 130px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
-
-/* Header */
-
-.ai-header{
-    padding:20px 30px;
-    border-bottom:1px solid rgba(255,255,255,0.08);
+.chat-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
-
-.ai-header h2{
-    color:white;
-    margin:0;
+.chat-avatar {
+  width: 38px; height: 38px;
+  background: var(--brand-dim);
+  border: 1.5px solid var(--brand);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
 }
-
-.ai-header p{
-    color:#94a3b8;
-    margin-top:5px;
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
-
-/* Chat Area */
-
-.chat-box{
-    flex:1;
-    overflow-y:auto;
-    padding:30px;
+.chat-welcome {
+  text-align: center;
+  margin: auto;
+  max-width: 400px;
 }
-
-/* Welcome */
-
-.welcome{
-    text-align:center;
-    margin-top:150px;
+.chat-welcome .icon { font-size: 48px; margin-bottom: 14px; }
+.chat-welcome h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.chat-welcome p { font-size: 13px; color: var(--muted); }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+.suggestion-chip {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
 }
-
-.welcome h1{
-    color:white;
-    font-size:42px;
+.suggestion-chip:hover { border-color: var(--brand); color: var(--brand-light); }
+.msg-row { display: flex; gap: 10px; }
+.msg-row.user { justify-content: flex-end; }
+.msg-row.bot { justify-content: flex-start; }
+.msg-bubble {
+  max-width: 72%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
 }
-
-.welcome p{
-    color:#94a3b8;
-    font-size:18px;
+.msg-row.user .msg-bubble { background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+.msg-row.bot .msg-bubble { background: var(--surface2); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.msg-row.bot .msg-bubble h3 { color: var(--brand-light); margin-bottom: 6px; font-size: 14px; }
+.msg-row.bot .msg-bubble ul { margin-left: 18px; }
+.msg-row.bot .msg-bubble pre { background: var(--bg); padding: 10px; border-radius: 8px; overflow-x: auto; margin-top: 8px; font-size: 12px; }
+.bot-icon { width: 32px; height: 32px; background: var(--brand-dim); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.typing-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: bounce .9s infinite; }
+.typing-dot:nth-child(2) { animation-delay: .15s; }
+.typing-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+.chat-input {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
 }
-
-/* Messages */
-
-.user{
-    display:flex;
-    justify-content:flex-end;
-    margin-bottom:20px;
+.chat-input input {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 13.5px;
 }
-
-.bot{
-    display:flex;
-    justify-content:flex-start;
-    margin-bottom:20px;
+.send-btn {
+  height: 44px;
+  padding: 0 20px;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s;
+  flex-shrink: 0;
 }
-
-.message{
-    max-width:75%;
-    padding:16px;
-    border-radius:18px;
-}
-
-.user .message{
-    background:#2563eb;
-    color:white;
-}
-
-.bot .message{
-    background:#1e293b;
-    color:white;
-}
-
-/* AI Response Styling */
-
-.bot .message h3{
-    color:#60a5fa;
-    margin-bottom:10px;
-}
-
-.bot .message ul{
-    margin-left:20px;
-}
-
-.bot .message pre{
-    background:#0f172a;
-    padding:12px;
-    border-radius:10px;
-    overflow-x:auto;
-}
-
-/* Input */
-
-.input-area{
-    padding:20px;
-    display:flex;
-    gap:10px;
-    border-top:1px solid rgba(255,255,255,0.08);
-}
-
-.input-area input{
-    flex:1;
-    height:55px;
-    border:none;
-    border-radius:14px;
-    padding:0 15px;
-    font-size:15px;
-}
-
-.input-area button{
-    width:120px;
-    border:none;
-    border-radius:14px;
-    background:#2563eb;
-    color:white;
-    font-weight:600;
-    cursor:pointer;
-}
-
-.input-area button:hover{
-    background:#1d4ed8;
-}
-
+.send-btn:hover { opacity: .85; }
 </style>
 
-<div class="ai-wrapper">
+<div class="chat-shell">
 
-    <div class="ai-header">
-        <h2>🤖Runati AI Academic Assistant</h2>
-        <p>Empowering students with AI-driven learning, smart problem-solving,coding assistance, exam preparation, and project mentoring.</p>
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);">Runati AI Assistant</div>
+      <div style="font-size:12px;color:var(--success);">● Online — ready to help</div>
     </div>
+  </div>
 
-    <div id="chatBox" class="chat-box">
-
-        <div class="welcome">
-            <h1>Runati AI</h1>
-            <p>How can I help you today?</p>
-        </div>
-
+  <!-- Chat body -->
+  <div id="chatBody" class="chat-body">
+    <div class="chat-welcome" id="welcome">
+      <div class="icon">🤖</div>
+      <h2>Hi {{ current_user.name }}! I'm Runati AI</h2>
+      <p>Ask me anything about your studies — coding, concepts, exam prep, assignments or project ideas.</p>
+      <div class="suggestions">
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">Explain recursion</span>
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">What is OOP?</span>
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">Python vs Java</span>
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">Exam tips</span>
+        <span class="suggestion-chip" onclick="sendSuggestion(this)">Project ideas</span>
+      </div>
     </div>
+  </div>
 
-    <div class="input-area">
-
-        <input
-            type="text"
-            id="question"
-            placeholder="Ask anything about your studies...">
-
-        <button onclick="sendMessage()">
-            Send
-        </button>
-
-    </div>
+  <!-- Input -->
+  <div class="chat-input">
+    <input type="text" id="question" placeholder="Ask anything about your studies...">
+    <button class="send-btn" onclick="sendMessage()">Send ↑</button>
+  </div>
 
 </div>
 
 <script>
-
-async function sendMessage(){
-
-    let question =
-        document.getElementById("question").value;
-
-    if(question.trim()==="")
-        return;
-
-    let chatBox =
-        document.getElementById("chatBox");
-
-    let welcome =
-        document.querySelector(".welcome");
-
-    if(welcome){
-        welcome.remove();
-    }
-
-    chatBox.insertAdjacentHTML(
-        "beforeend",
-        `
-        <div class="user">
-            <div class="message">
-                ${question}
-            </div>
-        </div>
-        `
-    );
-
-    document.getElementById("question").value="";
-
-    let response = await fetch(
-        "/ask-ai",
-        {
-            method:"POST",
-            headers:{
-                "Content-Type":"application/json"
-            },
-            body:JSON.stringify({
-                question:question
-            })
-        }
-    );
-
-    let data = await response.json();
-
-    chatBox.insertAdjacentHTML(
-        "beforeend",
-        `
-        <div class="bot">
-            <div class="message">
-                ${data.answer}
-            </div>
-        </div>
-        `
-    );
-
-    chatBox.scrollTop =
-        chatBox.scrollHeight;
+function sendSuggestion(el) {
+  document.getElementById('question').value = el.textContent;
+  sendMessage();
 }
 
-document
-.getElementById("question")
-.addEventListener(
-    "keypress",
-    function(e){
-        if(e.key==="Enter"){
-            sendMessage();
-        }
-    }
-);
+async function sendMessage() {
+  const input = document.getElementById('question');
+  const question = input.value.trim();
+  if (!question) return;
 
+  const body = document.getElementById('chatBody');
+  const welcome = document.getElementById('welcome');
+  if (welcome) welcome.remove();
+
+  // User bubble
+  body.insertAdjacentHTML('beforeend', `
+    <div class="msg-row user">
+      <div class="msg-bubble">${question}</div>
+    </div>
+  `);
+  input.value = '';
+
+  // Typing indicator
+  const typingId = 'typing_' + Date.now();
+  body.insertAdjacentHTML('beforeend', `
+    <div class="msg-row bot" id="${typingId}">
+      <div class="bot-icon">🤖</div>
+      <div class="msg-bubble">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+    </div>
+  `);
+  body.scrollTop = body.scrollHeight;
+
+  try {
+    const res = await fetch('/ask-ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question })
+    });
+    const data = await res.json();
+    document.getElementById(typingId).remove();
+
+    body.insertAdjacentHTML('beforeend', `
+      <div class="msg-row bot">
+        <div class="bot-icon">🤖</div>
+        <div class="msg-bubble">${data.answer}</div>
+      </div>
+    `);
+  } catch {
+    document.getElementById(typingId).remove();
+    body.insertAdjacentHTML('beforeend', `
+      <div class="msg-row bot">
+        <div class="bot-icon">🤖</div>
+        <div class="msg-bubble" style="color:var(--danger);">Something went wrong. Please try again.</div>
+      </div>
+    `);
+  }
+  body.scrollTop = body.scrollHeight;
+}
+
+document.getElementById('question').addEventListener('keypress', e => {
+  if (e.key === 'Enter') sendMessage();
+});
 </script>
-
 {% endblock %}

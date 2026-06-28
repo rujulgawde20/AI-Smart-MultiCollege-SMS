@@ -1,97 +1,129 @@
-{% extends 'base.html' %}
-
-{% block title %}
-Student Assignments
-{% endblock %}
+{% extends "student.html" %}
 
 {% block content %}
 
-<style>
+<div class="container-fluid py-4">
 
-.page-header{
-    margin-bottom:30px;
-}
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-.assignment-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:20px;
-    margin-bottom:20px;
-}
+        <div>
 
-.assignment-title{
-    font-size:22px;
-    font-weight:bold;
-}
+            <h2 class="fw-bold text-primary">
 
-.assignment-date{
-    color:#94a3b8;
-    margin-top:10px;
-}
+                <i class="fas fa-book-open me-2"></i>
+                My Assignments
 
-.assignment-desc{
-    margin-top:15px;
-}
+            </h2>
 
-.download-btn{
-    display:inline-block;
-    margin-top:15px;
-    text-decoration:none;
-    color:white;
-    padding:10px 18px;
-    border-radius:10px;
-    background:#16a34a;
-}
+            <p class="text-muted">
+                View and download your assignments.
+            </p>
 
-.empty{
-    text-align:center;
-    color:#94a3b8;
-    padding:50px;
-}
+        </div>
 
-</style>
+    </div>
 
-<div class="page-header">
-    <h1>📋 Assignments</h1>
+    <div class="card shadow border-0 rounded-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+
+                <i class="fas fa-tasks me-2"></i>
+                Assignment List
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if assignments %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Due Date</th>
+                            <th>File</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for assignment in assignments %}
+
+                        <tr>
+
+                            <td>{{ assignment.title }}</td>
+
+                            <td>{{ assignment.description }}</td>
+
+                            <td>{{ assignment.due_date }}</td>
+
+                            <td>
+
+                                {% if assignment.filename %}
+
+                                <a href="{{ url_for('static',
+                                    filename='uploads/' + assignment.filename) }}"
+                                   class="btn btn-success btn-sm">
+
+                                    <i class="fas fa-download"></i>
+                                    Download
+
+                                </a>
+
+                                {% else %}
+
+                                <span class="badge bg-secondary">
+                                    No File
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <i class="fas fa-folder-open fa-4x text-muted mb-3"></i>
+
+                <h4>No Assignments Available</h4>
+
+                <p class="text-muted">
+
+                    Assignments uploaded by your teacher will appear here.
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
 </div>
-
-{% if assignments %}
-
-{% for assignment in assignments %}
-
-<div class="assignment-card">
-
-<div class="assignment-title">
-    {{ assignment.title }}
-</div>
-
-<div class="assignment-date">
-    📅 Due Date: {{ assignment.due_date }}
-</div>
-
-<div class="assignment-desc">
-    {{ assignment.description }}
-</div>
-
-{% if assignment.file_name %}
-<a href="/static/uploads/{{ assignment.file_name }}"
-   class="download-btn"
-   download>
-   📥 Download Assignment
-</a>
-{% endif %}
-
-</div>
-
-{% endfor %}
-
-{% else %}
-
-<div class="empty">
-    No assignments available.
-</div>
-
-{% endif %}
 
 {% endblock %}

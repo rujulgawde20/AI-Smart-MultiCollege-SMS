@@ -1,113 +1,61 @@
 {% extends 'base.html' %}
+{% block title %}Teachers{% endblock %}
+{% block page_name %}Teachers{% endblock %}
 
-{% block title %}
-Teachers
+{% block sidebar %}
+<div class="nav-section-label">Admin</div>
+<a href="/admin" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/students" class="nav-link"><span class="nav-icon">🎓</span> Students</a>
+<a href="/teachers" class="nav-link active"><span class="nav-icon">👨‍🏫</span> Teachers</a>
+<a href="/add-teacher" class="nav-link"><span class="nav-icon">➕</span> Add Teacher</a>
+<div class="nav-section-label">System</div>
+<a href="/notices" class="nav-link"><span class="nav-icon">📢</span> Notices</a>
+<a href="/analytics" class="nav-link"><span class="nav-icon">📊</span> Analytics</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Administrator{% endblock %}
+
 {% block content %}
-
-<style>
-
-.page-title{
-    margin-bottom:25px;
-}
-
-.page-title h1{
-    font-size:30px;
-}
-
-.page-title p{
-    color:#9ca3af;
-}
-
-.teacher-card{
-    background:#1e293b;
-    border-radius:20px;
-    overflow:hidden;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-th{
-    background:#111827;
-    padding:15px;
-    text-align:left;
-}
-
-td{
-    padding:15px;
-    border-top:1px solid #374151;
-}
-
-tr:hover{
-    background:#334155;
-}
-
-.delete-btn{
-    background:#ef4444;
-    color:white;
-    padding:8px 12px;
-    border-radius:8px;
-    text-decoration:none;
-}
-
-.delete-btn:hover{
-    background:#dc2626;
-}
-
-</style>
-
-<div class="page-title">
-    <h1>👨‍🏫 Teachers Management</h1>
-    <p>View and manage all teachers</p>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+  <div>
+    <div class="page-title">Teachers</div>
+    <div class="page-subtitle">{{ teachers|length }} faculty member(s) registered</div>
+  </div>
+  <a href="/add-teacher" class="btn btn-primary">➕ Add Teacher</a>
 </div>
 
-<div class="teacher-card">
-
-<table>
-
-<thead>
-<tr>
-    <th>Teacher ID</th>
-    <th>Name</th>
-    <th>Email</th>
-    <th>Branch</th>
-    <th>Action</th>
-</tr>
-</thead>
-
-<tbody>
-
-{% for teacher in teachers %}
-
-<tr>
-
-<td>{{ teacher.roll_no }}</td>
-
-<td>{{ teacher.name }}</td>
-
-<td>{{ teacher.email }}</td>
-
-<td>{{ teacher.branch_id }}</td>
-
-<td>
-    <a href="/delete-teacher/{{ teacher.id }}"
-       class="delete-btn">
-        Delete
-    </a>
-</td>
-
-</tr>
-
-{% endfor %}
-
-</tbody>
-
-</table>
-
+<div class="card" style="padding:0;overflow:hidden;">
+  <table>
+    <thead>
+      <tr>
+        <th>Teacher ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Branch</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for teacher in teachers %}
+      <tr>
+        <td><span class="badge badge-info">{{ teacher.roll_no }}</span></td>
+        <td style="font-weight:500;">{{ teacher.name }}</td>
+        <td style="color:var(--muted);">{{ teacher.email }}</td>
+        <td>{{ teacher.branch_id }}</td>
+        <td>
+          <a href="/delete-teacher/{{ teacher.id }}"
+             class="btn btn-danger"
+             style="padding:5px 12px;font-size:12px;"
+             onclick="return confirm('Delete {{ teacher.name }}?')">
+            Delete
+          </a>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" style="text-align:center;color:var(--muted);padding:40px;">No teachers found. <a href="/add-teacher" style="color:var(--brand-light);">Add one</a>.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
 </div>
-
 {% endblock %}

@@ -1,199 +1,195 @@
-{% extends 'base.html' %}
-
-{% block title %}
-AI Quiz Generator
-{% endblock %}
+{% extends "teacher.html" %}
 
 {% block content %}
 
-<style>
+<div class="container-fluid py-4">
 
-.ai-container{
-    max-width:900px;
-    margin:auto;
-}
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary">
+                <i class="fas fa-robot me-2"></i>AI Quiz Generator
+            </h2>
+            <p class="text-muted mb-0">
+                Generate quizzes instantly using Artificial Intelligence.
+            </p>
+        </div>
+    </div>
 
-.page-header{
-    margin-bottom:30px;
-}
+    <!-- Card -->
+    <div class="card shadow border-0 rounded-4">
 
-.page-header h1{
-    font-size:36px;
-    font-weight:700;
-    margin-bottom:10px;
-}
+        <div class="card-header bg-primary text-white rounded-top-4">
+            <h5 class="mb-0">
+                <i class="fas fa-magic me-2"></i>Generate Quiz
+            </h5>
+        </div>
 
-.page-header p{
-    color:#94a3b8;
-    font-size:16px;
-}
+        <div class="card-body p-4">
 
-.generator-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:24px;
-    padding:35px;
-    backdrop-filter:blur(20px);
-    box-shadow:0 15px 35px rgba(0,0,0,0.25);
-}
+            <form method="POST">
 
-.input-group{
-    margin-bottom:25px;
-}
+                <div class="row">
 
-.input-group label{
-    display:block;
-    margin-bottom:10px;
-    font-weight:600;
-    font-size:15px;
-}
+                    <!-- Topic -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Quiz Topic
+                        </label>
+                        <input
+                            type="text"
+                            name="topic"
+                            class="form-control"
+                            placeholder="Example: Python Functions"
+                            required>
+                    </div>
 
-.input-group input{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:14px;
-    background:#1e293b;
-    color:white;
-    font-size:16px;
-    outline:none;
-}
+                    <!-- Subject -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Subject
+                        </label>
+                        <input
+                            type="text"
+                            name="subject"
+                            class="form-control"
+                            placeholder="Example: Python Programming"
+                            required>
+                    </div>
 
-.input-group input:focus{
-    border:1px solid #4f46e5;
-}
+                    <!-- Difficulty -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Difficulty Level
+                        </label>
 
-.generate-btn{
-    border:none;
-    padding:15px 30px;
-    border-radius:14px;
-    font-size:16px;
-    font-weight:600;
-    color:white;
-    cursor:pointer;
-    background:linear-gradient(
-        135deg,
-        #4f46e5,
-        #06b6d4
-    );
-    transition:0.3s;
-}
+                        <select
+                            name="difficulty"
+                            class="form-select"
+                            required>
 
-.generate-btn:hover{
-    transform:translateY(-2px);
-    box-shadow:0 10px 25px rgba(79,70,229,0.4);
-}
+                            <option value="">Select Difficulty</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
 
-.feature-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-    margin-top:30px;
-}
+                        </select>
+                    </div>
 
-.feature-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:18px;
-    padding:20px;
-    text-align:center;
-}
+                    <!-- Questions -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Number of Questions
+                        </label>
 
-.feature-card h3{
-    margin:12px 0;
-}
+                        <input
+                            type="number"
+                            name="questions"
+                            class="form-control"
+                            min="5"
+                            max="30"
+                            value="10"
+                            required>
+                    </div>
 
-.feature-card p{
-    color:#94a3b8;
-    font-size:14px;
-}
+                    <!-- Instructions -->
+                    <div class="col-12 mb-4">
 
-.icon{
-    font-size:35px;
-}
+                        <label class="form-label fw-semibold">
+                            Additional Instructions
+                        </label>
 
-</style>
+                        <textarea
+                            class="form-control"
+                            rows="5"
+                            name="prompt"
+                            placeholder="Example:
+• Include only MCQs
+• Focus on coding questions
+• Avoid theory
+• Include real-world examples"></textarea>
 
-<div class="ai-container">
+                    </div>
 
-<div class="page-header">
+                </div>
 
-<h1>🤖 AI Quiz Generator</h1>
+                <!-- Buttons -->
+                <div class="text-end">
 
-<p>
-Generate intelligent quizzes instantly using Artificial Intelligence.
-Simply enter a topic and let AI create questions automatically.
-</p>
+                    <a href="{{ url_for('dash.view_quizzes') }}"
+                       class="btn btn-secondary me-2">
 
-</div>
+                        <i class="fas fa-arrow-left me-1"></i>
+                        Back
 
-<div class="generator-card">
+                    </a>
 
-<form method="POST">
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
 
-<div class="input-group">
+                        <i class="fas fa-robot me-1"></i>
+                        Generate AI Quiz
 
-<label>
-📚 Quiz Topic
-</label>
+                    </button>
 
-<input
-    type="text"
-    name="topic"
-    placeholder="Example: Python, DBMS, Java, Machine Learning"
-    required>
+                </div>
 
-</div>
+            </form>
 
-<button type="submit" class="generate-btn">
+        </div>
 
-🚀 Generate Quiz
+    </div>
 
-</button>
+    <!-- Information Card -->
+    <div class="card border-0 shadow-sm mt-4 rounded-4">
 
-</form>
+        <div class="card-body">
 
-</div>
+            <h5 class="text-primary mb-3">
+                <i class="fas fa-lightbulb me-2"></i>
+                AI Quiz Features
+            </h5>
 
-<div class="feature-grid">
+            <div class="row">
 
-<div class="feature-card">
+                <div class="col-md-3 text-center mb-3">
+                    <i class="fas fa-bolt fa-2x text-warning mb-2"></i>
+                    <h6>Instant Generation</h6>
+                    <small class="text-muted">
+                        Create quizzes within seconds.
+                    </small>
+                </div>
 
-<div class="icon">⚡</div>
+                <div class="col-md-3 text-center mb-3">
+                    <i class="fas fa-layer-group fa-2x text-success mb-2"></i>
+                    <h6>Multiple Difficulty</h6>
+                    <small class="text-muted">
+                        Easy, Medium and Hard levels.
+                    </small>
+                </div>
 
-<h3>Instant Generation</h3>
+                <div class="col-md-3 text-center mb-3">
+                    <i class="fas fa-brain fa-2x text-info mb-2"></i>
+                    <h6>Smart Questions</h6>
+                    <small class="text-muted">
+                        AI creates topic-based MCQs.
+                    </small>
+                </div>
 
-<p>
-Create quizzes in seconds with AI assistance.
-</p>
+                <div class="col-md-3 text-center mb-3">
+                    <i class="fas fa-check-circle fa-2x text-primary mb-2"></i>
+                    <h6>Ready to Use</h6>
+                    <small class="text-muted">
+                        Publish directly for students.
+                    </small>
+                </div>
 
-</div>
+            </div>
 
-<div class="feature-card">
+        </div>
 
-<div class="icon">🧠</div>
-
-<h3>Smart Questions</h3>
-
-<p>
-Generate meaningful and topic-specific questions.
-</p>
-
-</div>
-
-<div class="feature-card">
-
-<div class="icon">📈</div>
-
-<h3>Performance Tracking</h3>
-
-<p>
-Track student scores and quiz performance.
-</p>
-
-</div>
-
-</div>
+    </div>
 
 </div>
 

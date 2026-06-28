@@ -1,129 +1,60 @@
 {% extends 'base.html' %}
+{% block title %}Add Teacher{% endblock %}
+{% block page_name %}Add Teacher{% endblock %}
 
-{% block title %}
-Add Teacher
+{% block sidebar %}
+<div class="nav-section-label">Admin</div>
+<a href="/admin" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/students" class="nav-link"><span class="nav-icon">🎓</span> Students</a>
+<a href="/teachers" class="nav-link"><span class="nav-icon">👨‍🏫</span> Teachers</a>
+<a href="/add-teacher" class="nav-link active"><span class="nav-icon">➕</span> Add Teacher</a>
+<div class="nav-section-label">System</div>
+<a href="/notices" class="nav-link"><span class="nav-icon">📢</span> Notices</a>
+<a href="/analytics" class="nav-link"><span class="nav-icon">📊</span> Analytics</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Administrator{% endblock %}
+
 {% block content %}
+<div style="max-width:560px;">
+  <div style="margin-bottom:24px;">
+    <div class="page-title">Add New Teacher</div>
+    <div class="page-subtitle">Register a faculty member and assign them to a branch.</div>
+  </div>
 
-<!DOCTYPE html>
-
-<html>
-<head>
-    <title>Add Teacher</title>
-
-<style>
-
-    body{
-        background:#0f172a;
-        color:white;
-        font-family:Arial, sans-serif;
-        padding:40px;
-    }
-
-    .card{
-        width:500px;
-        margin:auto;
-        background:#1e293b;
-        padding:30px;
-        border-radius:15px;
-        box-shadow:0px 4px 12px rgba(0,0,0,0.3);
-    }
-
-    h2{
-        text-align:center;
-        margin-bottom:25px;
-    }
-
-    input,
-    select{
-        width:100%;
-        padding:12px;
-        margin-bottom:15px;
-        border:none;
-        border-radius:8px;
-        box-sizing:border-box;
-    }
-
-    button{
-        width:100%;
-        padding:12px;
-        background:#2563eb;
-        color:white;
-        border:none;
-        border-radius:8px;
-        cursor:pointer;
-        font-size:16px;
-        font-weight:bold;
-    }
-
-    button:hover{
-        background:#1d4ed8;
-    }
-
-</style>
-
-</head>
-
-<body>
-
-<div class="card">
-
-<h2>👨‍🏫 Add Teacher</h2>
-
-<form method="POST">
-
-    <input
-        type="text"
-        name="roll_no"
-        placeholder="Teacher Roll No"
-        required>
-
-    <input
-        type="text"
-        name="name"
-        placeholder="Teacher Name"
-        required>
-
-    <input
-        type="email"
-        name="email"
-        placeholder="Email Address"
-        required>
-
-    <input
-        type="password"
-        name="password"
-        placeholder="Password"
-        required>
-
-    <select name="branch_id" required>
-
-        <option value="">Select Branch</option>
-
-        <option value="1">
-            Computer Science
-        </option>
-
-        <option value="2">
-            Information Technology
-        </option>
-
-        <option value="3">
-            Electrical Engineering
-        </option>
-
-    </select>
-
-    <button type="submit">
-        Add Teacher
-    </button>
-
-</form>
-
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Teacher ID / Roll No</label>
+        <input type="text" name="roll_no" placeholder="e.g. TCH001" required>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Teacher's full name" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="teacher@college.edu" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Set a password" required>
+      </div>
+      <div class="form-group">
+        <label>Assigned Branch</label>
+        <select name="branch_id" required>
+          <option value="">Select Branch</option>
+          <option value="1">Computer Science</option>
+          <option value="2">Information Technology</option>
+          <option value="3">Electrical Engineering</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">👨‍🏫 Add Teacher</button>
+        <a href="/teachers" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
 </div>
-
-</body>
-</html>
-
 {% endblock %}

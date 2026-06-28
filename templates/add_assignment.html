@@ -1,98 +1,51 @@
 {% extends 'base.html' %}
+{% block title %}Add Assignment{% endblock %}
+{% block page_name %}Add Assignment{% endblock %}
 
-{% block title %}
-Add Assignment
+{% block sidebar %}
+<div class="nav-section-label">Teacher</div>
+<a href="/teacher" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/assignments" class="nav-link"><span class="nav-icon">📋</span> Assignments</a>
+<a href="/add-assignment" class="nav-link active"><span class="nav-icon">➕</span> Add Assignment</a>
+<div class="nav-section-label">Content</div>
+<a href="/view-quizzes" class="nav-link"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/upload-notes" class="nav-link"><span class="nav-icon">📚</span> Notes</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Teacher{% endblock %}
+
 {% block content %}
+<div style="max-width:640px;">
+  <div style="margin-bottom:24px;">
+    <div class="page-title">📋 Add Assignment</div>
+    <div class="page-subtitle">Create a new assignment for your students.</div>
+  </div>
 
-<style>
-
-.form-container{
-    max-width:700px;
-    margin:auto;
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:30px;
-}
-
-.form-group{
-    margin-bottom:20px;
-}
-
-.form-group label{
-    display:block;
-    margin-bottom:8px;
-    font-weight:bold;
-}
-
-.form-group input,
-.form-group textarea{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:rgba(255,255,255,0.08);
-    color:white;
-}
-
-.form-group textarea{
-    height:120px;
-}
-
-.submit-btn{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    color:white;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.submit-btn:hover{
-    opacity:0.9;
-}
-
-</style>
-
-<h1>📋 Add Assignment</h1>
-
-<br>
-
-<div class="form-container">
-
-<form method="POST" enctype="multipart/form-data">
-
-<div class="form-group">
-    <label>Assignment Title</label>
-    <input type="text" name="title" required>
+  <div class="card">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Assignment Title</label>
+        <input type="text" name="title" placeholder="e.g. Unit 4 — Linked Lists Practice" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" rows="4" placeholder="Describe the assignment requirements..." required style="resize:vertical;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Due Date</label>
+        <input type="date" name="due_date" required>
+      </div>
+      <div class="form-group">
+        <label>Attachment (optional)</label>
+        <input type="file" name="assignment_file" style="padding:8px 14px;">
+        <p style="font-size:11px;color:var(--muted);margin-top:5px;">Upload any reference PDF or document.</p>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">➕ Create Assignment</button>
+        <a href="/assignments" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
 </div>
-
-<div class="form-group">
-    <label>Description</label>
-    <textarea name="description" required></textarea>
-</div>
-
-<div class="form-group">
-    <label>Due Date</label>
-    <input type="date" name="due_date" required>
-</div>
-
-<div class="form-group">
-    <label>Upload Assignment File</label>
-    <input type="file" name="assignment_file">
-</div>
-
-<button type="submit" class="submit-btn">
-    ➕ Create Assignment
-</button>
-
-</form>
-
-</div>
-
 {% endblock %}

@@ -1,147 +1,50 @@
 {% extends 'base.html' %}
+{% block title %}Attempt Quiz{% endblock %}
+{% block page_name %}Attempt Quiz{% endblock %}
 
-{% block title %}
-Attempt Quiz
+{% block sidebar %}
+<div class="nav-section-label">Student</div>
+<a href="/student" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/student-quizzes" class="nav-link active"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/student-notes" class="nav-link"><span class="nav-icon">📚</span> Notes</a>
+<a href="/student-assignments" class="nav-link"><span class="nav-icon">📋</span> Assignments</a>
+<a href="/leaderboard" class="nav-link"><span class="nav-icon">🏆</span> Leaderboard</a>
+<a href="/ai-chat" class="nav-link"><span class="nav-icon">🤖</span> AI Assistant</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Student{% endblock %}
+
 {% block content %}
+<div style="max-width:700px;margin:0 auto;">
+  <div style="margin-bottom:24px;">
+    <div class="page-title">📝 {{ quiz.title }}</div>
+    <div class="page-subtitle">Select the correct answer and submit.</div>
+  </div>
 
-<style>
+  <div class="card">
+    <form method="POST">
+      <div style="font-size:17px;font-weight:600;color:var(--text);line-height:1.6;margin-bottom:24px;padding:16px;background:var(--surface2);border-radius:10px;border-left:3px solid var(--brand);">
+        {{ quiz.question }}
+      </div>
 
-.quiz-wrapper{
-    max-width:900px;
-    margin:auto;
-}
+      {% set options = [('A', quiz.option1), ('B', quiz.option2), ('C', quiz.option3), ('D', quiz.option4)] %}
+      {% for letter, opt in options %}
+      <label style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface2);border-radius:10px;margin-bottom:10px;cursor:pointer;border:1.5px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='transparent'">
+        <input type="radio" name="answer" value="{{ opt }}" {% if loop.first %}required{% endif %} style="width:auto;accent-color:var(--brand);">
+        <span style="font-weight:700;color:var(--brand-light);min-width:20px;">{{ letter }}.</span>
+        <span style="font-size:14px;">{{ opt }}</span>
+      </label>
+      {% endfor %}
 
-.quiz-header{
-    margin-bottom:30px;
-}
+      <div style="margin-top:20px;">
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">🚀 Submit Answer</button>
+      </div>
+    </form>
+  </div>
 
-.quiz-header h1{
-    font-size:34px;
-    margin-bottom:10px;
-}
-
-.quiz-header p{
-    color:#94a3b8;
-}
-
-.quiz-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:35px;
-    backdrop-filter:blur(20px);
-    max-width:900px;
-}
-
-.question-box{
-    font-size:24px;
-    font-weight:600;
-    margin-bottom:25px;
-}
-
-.option{
-    display:block;
-    width:100%;
-    background:#1e293b;
-    padding:18px;
-    border-radius:12px;
-    margin-bottom:15px;
-    transition:0.3s;
-    line-height:1.7;
-    cursor:pointer;
-    word-wrap:break-word;
-    white-space:normal;
-}
-
-.option:hover{
-    background:#334155;
-}
-
-.option input{
-    margin-right:10px;
-}
-
-.submit-btn{
-    margin-top:20px;
-    border:none;
-    padding:14px 25px;
-    border-radius:12px;
-    font-size:16px;
-    font-weight:600;
-    color:white;
-    cursor:pointer;
-    background:linear-gradient(
-        135deg,
-        #4f46e5,
-        #06b6d4
-    );
-}
-
-.submit-btn:hover{
-    opacity:0.9;
-}
-
-</style>
-
-<div class="quiz-wrapper">
-
-<div class="quiz-header">
-
-<h1>📝 {{ quiz.title }}</h1>
-
-<p>
-    Select the correct answer and submit the quiz.
-</p>
-
+  <div style="margin-top:14px;text-align:center;">
+    <a href="/student-quizzes" style="font-size:13px;color:var(--muted);text-decoration:none;">← Back to Quizzes</a>
+  </div>
 </div>
-
-<div class="quiz-card">
-
-<form method="POST">
-
-<div class="question-box">
-    {{ quiz.question }}
-</div>
-
-<label class="option">
-    <input
-        type="radio"
-        name="answer"
-        value="{{ quiz.option1 }}"
-        required>
-
-    <strong>A.</strong>
-    {{ quiz.option1 }}
-</label>
-
-<label class="option">
-    <input type="radio" name="answer" value="{{ quiz.option2 }}">
-    <strong>B.</strong>
-    {{ quiz.option2 }}
-</label>
-
-<label class="option">
-    <input type="radio" name="answer" value="{{ quiz.option3 }}">
-    <strong>C.</strong>
-    {{ quiz.option3 }}
-</label>
-
-<label class="option">
-    <input type="radio" name="answer" value="{{ quiz.option4 }}">
-    <strong>D.</strong>
-    {{ quiz.option4 }}
-</label>
-
-<button class="submit-btn">
-    🚀 Submit Quiz
-</button>
-
-</form>
-
-</div>
-
-</div>
-
 {% endblock %}

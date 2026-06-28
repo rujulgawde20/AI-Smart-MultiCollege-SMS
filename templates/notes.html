@@ -1,153 +1,55 @@
 {% extends 'base.html' %}
+{% block title %}Notes Library{% endblock %}
+{% block page_name %}Notes Library{% endblock %}
 
-{% block title %}
-Notes Library
+{% block sidebar %}
+<div class="nav-section-label">Teacher</div>
+<a href="/teacher" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/upload-notes" class="nav-link"><span class="nav-icon">📤</span> Upload Notes</a>
+<a href="/teacher-notes" class="nav-link active"><span class="nav-icon">📚</span> Notes Library</a>
+<div class="nav-section-label">Content</div>
+<a href="/view-quizzes" class="nav-link"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/assignments" class="nav-link"><span class="nav-icon">📋</span> Assignments</a>
+<a href="/attendance" class="nav-link"><span class="nav-icon">📅</span> Attendance</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Teacher{% endblock %}
+
 {% block content %}
-
-<style>
-
-.page-header{
-    margin-bottom:30px;
-}
-
-.page-header h1{
-    font-size:32px;
-    font-weight:700;
-}
-
-.page-header p{
-    color:#94a3b8;
-    margin-top:8px;
-}
-
-.notes-grid{
-    display:grid;
-    gap:20px;
-}
-
-.note-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:25px;
-    backdrop-filter:blur(20px);
-    transition:0.3s;
-}
-
-.note-card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 25px rgba(0,0,0,0.2);
-}
-
-.note-title{
-    font-size:22px;
-    font-weight:600;
-    margin-bottom:10px;
-    color:white;
-}
-
-.note-info{
-    color:#94a3b8;
-    margin-bottom:20px;
-}
-
-.btn-group{
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-}
-
-.open-btn{
-    display:inline-block;
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    color:white;
-    text-decoration:none;
-    padding:10px 18px;
-    border-radius:10px;
-    font-weight:600;
-}
-
-.open-btn:hover{
-    opacity:0.9;
-}
-
-.delete-btn{
-    display:inline-block;
-    background:#ef4444;
-    color:white;
-    text-decoration:none;
-    padding:10px 18px;
-    border-radius:10px;
-    font-weight:600;
-}
-
-.delete-btn:hover{
-    background:#dc2626;
-}
-
-.empty-box{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:40px;
-    text-align:center;
-    color:#94a3b8;
-}
-
-</style>
-
-<div class="page-header">
-    <h1>📚 Notes Library</h1>
-    <p>Access all uploaded study materials and resources.</p>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+  <div>
+    <div class="page-title">📚 Notes Library</div>
+    <div class="page-subtitle">All uploaded study materials and resources.</div>
+  </div>
+  <a href="/upload-notes" class="btn btn-primary">📤 Upload Notes</a>
 </div>
 
 {% if notes %}
-
-<div class="notes-grid">
-
-{% for note in notes %}
-
-<div class="note-card">
-
-    <div class="note-title">
-        {{ note.title }}
+<div style="display:grid;gap:14px;">
+  {% for note in notes %}
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="width:44px;height:44px;background:var(--brand-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📄</div>
+      <div>
+        <div style="font-weight:600;font-size:14px;color:var(--text);">{{ note.title }}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">Study material · {{ note.file }}</div>
+      </div>
     </div>
-
-    <div class="note-info">
-        Uploaded Study Material
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <a href="/static/uploads/{{ note.file }}" download class="btn btn-secondary" style="font-size:12px;padding:6px 14px;">📥 Download</a>
+      <a href="/delete-note/{{ note.id }}" class="btn btn-danger" style="font-size:12px;padding:6px 14px;" onclick="return confirm('Delete this note?')">Delete</a>
     </div>
-
-    <div class="btn-group">
-
-        <a href="/static/uploads/{{ note.file }}"
-           download
-           class="open-btn">
-           📥 Download Notes
-        </a>
-
-        <a href="/delete-note/{{ note.id }}"
-           class="delete-btn"
-           onclick="return confirm('Are you sure you want to delete this note?')">
-           🗑 Delete
-        </a>
-
-    </div>
-
-</div>
-
-{% endfor %}
-
+  </div>
+  {% endfor %}
 </div>
 
 {% else %}
-
-<div class="empty-box">
-    <h2>No Notes Uploaded Yet</h2>
-    <p>Upload study materials from the Admin Dashboard.</p>
+<div class="card" style="text-align:center;padding:60px;">
+  <div style="font-size:40px;margin-bottom:12px;">📭</div>
+  <div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px;">No Notes Yet</div>
+  <div style="color:var(--muted);font-size:13px;margin-bottom:20px;">Upload your first study material to get started.</div>
+  <a href="/upload-notes" class="btn btn-primary">📤 Upload Notes</a>
 </div>
-
 {% endif %}
-
 {% endblock %}

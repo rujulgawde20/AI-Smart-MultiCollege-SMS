@@ -1,134 +1,60 @@
 {% extends 'base.html' %}
+{% block title %}Assignments{% endblock %}
+{% block page_name %}Assignments{% endblock %}
+
+{% block sidebar %}
+<div class="nav-section-label">Teacher</div>
+<a href="/teacher" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/assignments" class="nav-link active"><span class="nav-icon">📋</span> Assignments</a>
+<a href="/add-assignment" class="nav-link"><span class="nav-icon">➕</span> Add Assignment</a>
+<div class="nav-section-label">Content</div>
+<a href="/view-quizzes" class="nav-link"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/upload-notes" class="nav-link"><span class="nav-icon">📚</span> Upload Notes</a>
+<a href="/attendance" class="nav-link"><span class="nav-icon">📅</span> Attendance</a>
+{% endblock %}
+
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Teacher{% endblock %}
 
 {% block content %}
-
-<style>
-
-.page-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:30px;
-}
-
-.add-btn{
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    color:white;
-    text-decoration:none;
-    padding:12px 24px;
-    border-radius:12px;
-    font-weight:bold;
-}
-
-.add-btn:hover{
-    opacity:0.9;
-}
-
-.assignment-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:20px;
-    margin-bottom:20px;
-}
-
-.assignment-title{
-    font-size:22px;
-    font-weight:bold;
-}
-
-.assignment-date{
-    color:#94a3b8;
-    margin-top:10px;
-}
-
-.assignment-desc{
-    margin-top:15px;
-    margin-bottom:15px;
-}
-
-.action-btn{
-    display:inline-block;
-    text-decoration:none;
-    color:white;
-    padding:8px 15px;
-    border-radius:10px;
-    margin-right:10px;
-}
-
-.edit-btn{
-    background:#2563eb;
-}
-
-.delete-btn{
-    background:#dc2626;
-}
-
-.empty{
-    text-align:center;
-    padding:40px;
-    color:#94a3b8;
-}
-
-</style>
-
-<div class="page-header">
-
-<h1>📋 Assignments</h1>
-
-<a href="/add-assignment" class="add-btn">
-    ➕ Add Assignment
-</a>
-
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+  <div>
+    <div class="page-title">📋 Assignments</div>
+    <div class="page-subtitle">Create and manage student assignments.</div>
+  </div>
+  <a href="/add-assignment" class="btn btn-primary">➕ Add Assignment</a>
 </div>
 
 {% if assignments %}
-
-{% for assignment in assignments %}
-
-<div class="assignment-card">
-
-    <div class="assignment-title">
-        {{ assignment.title }}
+<div style="display:grid;gap:14px;">
+  {% for assignment in assignments %}
+  <div class="card">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="badge badge-warning">Due {{ assignment.due_date }}</span>
+        </div>
+        <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">{{ assignment.title }}</div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:10px;">{{ assignment.description }}</div>
+        {% if assignment.file_name %}
+        <a href="/download-assignment/{{ assignment.file_name }}" class="btn btn-secondary" style="font-size:12px;padding:5px 12px;">📥 Download File</a>
+        {% endif %}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+        <a href="/edit-assignment/{{ assignment.id }}" class="btn btn-secondary" style="font-size:12px;padding:6px 12px;">✏️ Edit</a>
+        <a href="/delete-assignment/{{ assignment.id }}" class="btn btn-danger" style="font-size:12px;padding:6px 12px;" onclick="return confirm('Delete this assignment?')">Delete</a>
+      </div>
     </div>
-
-    <div class="assignment-date">
-        Due Date: {{ assignment.due_date }}
-    </div>
-
-    <div class="assignment-desc">
-        {{ assignment.description }}
-    </div>
-    
-    {% if assignment.file_name %} 
-    <div class="assignment-date">
-        File: {{ assignment.file_name }}
-    </div>
-    {% endif %}
-
-    <a href="/download-assignment/{{ assignment.file_name }}"
-        class="action-btn download-btn">
-        📥 Download File
-    </a>
-
-    <a href="/edit-assignment/{{ assignment.id }}" class="action-btn edit-btn">
-        ✏️ Edit
-    </a>
-
-    <a href="/delete-assignment/{{ assignment.id }}" class="action-btn delete-btn"
-       onclick="return confirm('Delete this assignment?')">
-        🗑 Delete
-    </a>
-
+  </div>
+  {% endfor %}
 </div>
-
-{% endfor %}
 
 {% else %}
-
-<div class="empty">
-    No assignments created yet.
+<div class="card" style="text-align:center;padding:60px;">
+  <div style="font-size:40px;margin-bottom:12px;">📋</div>
+  <div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px;">No Assignments Yet</div>
+  <div style="color:var(--muted);font-size:13px;margin-bottom:20px;">Create your first assignment for students.</div>
+  <a href="/add-assignment" class="btn btn-primary">➕ Create Assignment</a>
 </div>
 {% endif %}
-
 {% endblock %}

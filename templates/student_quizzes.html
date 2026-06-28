@@ -1,236 +1,109 @@
-{% extends 'base.html' %}
-
-{% block title %}
-Student Quizzes
-{% endblock %}
+{% extends "student.html" %}
 
 {% block content %}
 
-<style>
+<div class="container-fluid py-4">
 
-.page-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:30px;
-}
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-.page-title h1{
-    font-size:32px;
-    font-weight:700;
-    margin-bottom:8px;
-}
+        <div>
 
-.page-title p{
-    color:#94a3b8;
-}
+            <h2 class="fw-bold text-primary">
+                <i class="fas fa-question-circle me-2"></i>
+                My Quizzes
+            </h2>
 
-.stats-box{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    padding:20px;
-    border-radius:18px;
-    text-align:center;
-    min-width:180px;
-}
+            <p class="text-muted">
+                Attempt quizzes assigned by your teacher.
+            </p>
 
-.stats-box h2{
-    font-size:32px;
-}
+        </div>
 
-.stats-box p{
-    color:#94a3b8;
-}
-
-.quiz-grid{
-    display:grid;
-    gap:20px;
-}
-
-.quiz-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:25px;
-    backdrop-filter:blur(20px);
-    transition:0.3s;
-}
-
-.quiz-card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 25px rgba(0,0,0,0.25);
-}
-
-.quiz-badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    padding:6px 14px;
-    border-radius:20px;
-    font-size:13px;
-    margin-bottom:15px;
-}
-
-.quiz-title{
-    font-size:24px;
-    font-weight:600;
-    margin-bottom:12px;
-}
-
-.quiz-question{
-    color:#cbd5e1;
-    line-height:1.7;
-    margin-bottom:20px;
-}
-
-.quiz-info{
-    display:flex;
-    gap:15px;
-    flex-wrap:wrap;
-    margin-bottom:20px;
-}
-
-.info-chip{
-    background:#1e293b;
-    padding:8px 14px;
-    border-radius:20px;
-    font-size:13px;
-}
-
-.option-box{
-    background:#1e293b;
-    padding:12px;
-    border-radius:10px;
-    margin-bottom:10px;
-}
-
-.start-btn{
-    display:inline-block;
-    margin-top:15px;
-    padding:12px 22px;
-    border-radius:12px;
-    text-decoration:none;
-    color:white;
-    font-weight:600;
-    background:linear-gradient(
-        135deg,
-        #4f46e5,
-        #06b6d4
-    );
-}
-
-.start-btn:hover{
-    opacity:0.9;
-}
-
-.empty-state{
-    text-align:center;
-    padding:60px;
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-}
-
-.empty-state h2{
-    margin-bottom:10px;
-}
-
-.empty-state p{
-    color:#94a3b8;
-}
-
-</style>
-
-<div class="page-header">
-
-<div class="page-title">
-    <h1>📝 Available Quizzes</h1>
-    <p>
-        Attempt quizzes created by your teachers and administrators.
-    </p>
-</div>
-
-<div class="stats-box">
-    <h2>{{ quizzes|length }}</h2>
-    <p>Total Quizzes</p>
-</div>
-
-</div>
-
-{% if quizzes %}
-
-<div class="quiz-grid">
-
-{% for quiz in quizzes %}
-
-<div class="quiz-card">
-
-<div class="quiz-badge">
-    Active Quiz
-</div>
-
-<div class="quiz-title">
-    {{ quiz.title }}
-</div>
-
-<div class="quiz-info">
-
-    <div class="info-chip">
-        📄 1 Question
     </div>
 
-    <div class="info-chip">
-        ⏱ 2 Minutes
-    </div>
+    <div class="card shadow border-0 rounded-4">
 
-    <div class="info-chip">
-        🎯 MCQ Test
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+                <i class="fas fa-list me-2"></i>
+                Available Quizzes
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if quizzes %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Title</th>
+                            <th>Question</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for quiz in quizzes %}
+
+                        <tr>
+
+                            <td>{{ quiz.title }}</td>
+
+                            <td>{{ quiz.question[:80] }}{% if quiz.question|length > 80 %}...{% endif %}</td>
+
+                            <td>
+
+                                <a href="{{ url_for('dash.attempt_quiz', id=quiz.id) }}"
+                                   class="btn btn-primary btn-sm">
+
+                                    <i class="fas fa-play me-1"></i>
+                                    Start Quiz
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <i class="fas fa-question-circle fa-4x text-muted mb-3"></i>
+
+                <h4>No Quizzes Available</h4>
+
+                <p class="text-muted">
+                    Your teacher hasn't assigned any quizzes yet.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
     </div>
 
 </div>
-
-<div class="quiz-question">
-    {{ quiz.question }}
-</div>
-
-<div class="option-box">
-    A. {{ quiz.option1 }}
-</div>
-
-<div class="option-box">
-    B. {{ quiz.option2 }}
-</div>
-
-<div class="option-box">
-    C. {{ quiz.option3 }}
-</div>
-
-<div class="option-box">
-    D. {{ quiz.option4 }}
-</div>
-
-<a href="/attempt-quiz/{{ quiz.id }}"
-   class="start-btn">
-   🚀 Start Quiz
-</a>
-
-</div>
-
-{% endfor %}
-
-</div>
-
-{% else %}
-
-<div class="empty-state">
-
-<h2>📝 No Quizzes Available</h2>
-
-<p>
-    No quizzes have been published yet.
-</p>
-
-</div>
-
-{% endif %}
 
 {% endblock %}

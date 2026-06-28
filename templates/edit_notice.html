@@ -1,158 +1,111 @@
-{% extends 'base.html' %}
-
-{% block title %}
-Edit Notice
-{% endblock %}
+{% extends "teacher.html" %}
 
 {% block content %}
 
-<style>
+<div class="container-fluid py-4">
 
-.edit-container{
-    max-width:800px;
-    margin:auto;
-}
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-.edit-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    backdrop-filter:blur(20px);
-    border-radius:25px;
-    padding:35px;
-}
+        <div>
 
-.page-title{
-    font-size:32px;
-    font-weight:700;
-    margin-bottom:10px;
-}
+            <h2 class="fw-bold text-primary">
+                <i class="fas fa-edit me-2"></i>Edit Notice
+            </h2>
 
-.page-subtitle{
-    color:#94a3b8;
-    margin-bottom:30px;
-}
+            <p class="text-muted">
+                Update the notice information.
+            </p>
 
-.form-group{
-    margin-bottom:25px;
-}
+        </div>
 
-.form-group label{
-    display:block;
-    margin-bottom:10px;
-    font-weight:600;
-}
-
-.form-control{
-    width:100%;
-    padding:15px;
-    border:none;
-    outline:none;
-    border-radius:12px;
-    background:#1e293b;
-    color:white;
-    font-size:16px;
-}
-
-textarea.form-control{
-    min-height:180px;
-    resize:vertical;
-}
-
-.button-group{
-    display:flex;
-    gap:15px;
-    margin-top:25px;
-}
-
-.update-btn{
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    color:white;
-    border:none;
-    padding:14px 25px;
-    border-radius:12px;
-    font-weight:600;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.update-btn:hover{
-    transform:translateY(-3px);
-}
-
-.cancel-btn{
-    background:#1e293b;
-    color:white;
-    text-decoration:none;
-    padding:14px 25px;
-    border-radius:12px;
-}
-
-.notice-icon{
-    font-size:50px;
-    margin-bottom:15px;
-}
-
-</style>
-
-<div class="edit-container">
-
-```
-<div class="edit-card">
-
-    <div class="notice-icon">
-        📢
     </div>
 
-    <h1 class="page-title">
-        Edit Notice
-    </h1>
+    <div class="card shadow border-0 rounded-4">
 
-    <p class="page-subtitle">
-        Update the notice details and publish the latest information for students and teachers.
-    </p>
+        <div class="card-header bg-primary text-white">
 
-    <form method="POST">
+            <h5 class="mb-0">
 
-        <div class="form-group">
+                <i class="fas fa-bullhorn me-2"></i>
+                Edit Notice
 
-            <label>Notice Title</label>
-
-            <input
-                type="text"
-                name="title"
-                value="{{ notice.title }}"
-                class="form-control"
-                required>
+            </h5>
 
         </div>
 
-        <div class="form-group">
+        <div class="card-body">
 
-            <label>Notice Description</label>
+            <form method="POST">
 
-            <textarea
-                name="message"
-                class="form-control"
-                required>{{ notice.message }}</textarea>
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Notice Title
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        class="form-control"
+                        value="{{ notice.title }}"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Notice Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        rows="6"
+                        class="form-control"
+                        required>{{ notice.description }}</textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Publish Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="publish_date"
+                        class="form-control"
+                        value="{{ notice.publish_date }}">
+
+                </div>
+
+                <div class="text-end">
+
+                    <a href="{{ url_for('dash.notices') }}"
+                       class="btn btn-secondary">
+
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+
+                    </a>
+
+                    <button
+                        class="btn btn-primary"
+                        type="submit">
+
+                        <i class="fas fa-save"></i>
+                        Update Notice
+
+                    </button>
+
+                </div>
+
+            </form>
 
         </div>
 
-        <div class="button-group">
-
-            <button type="submit" class="update-btn">
-                🚀 Update Notice
-            </button>
-
-            <a href="/notices" class="cancel-btn">
-                Cancel
-            </a>
-
-        </div>
-
-    </form>
-
-</div>
-```
+    </div>
 
 </div>
 

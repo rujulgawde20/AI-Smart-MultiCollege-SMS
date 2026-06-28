@@ -1,125 +1,58 @@
 {% extends 'base.html' %}
+{% block title %}Leaderboard{% endblock %}
+{% block page_name %}Leaderboard{% endblock %}
 
-{% block title %}
-Leaderboard
+{% block sidebar %}
+<div class="nav-section-label">Student</div>
+<a href="/student" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/student-quizzes" class="nav-link"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/leaderboard" class="nav-link active"><span class="nav-icon">🏆</span> Leaderboard</a>
+<a href="/student-notes" class="nav-link"><span class="nav-icon">📚</span> Notes</a>
+<a href="/student-assignments" class="nav-link"><span class="nav-icon">📋</span> Assignments</a>
+<a href="/ai-chat" class="nav-link"><span class="nav-icon">🤖</span> AI Assistant</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Student{% endblock %}
+
 {% block content %}
-
-<style>
-
-.leaderboard-container{
-    max-width:1100px;
-    margin:auto;
-}
-
-.page-title{
-    margin-bottom:30px;
-}
-
-.page-title h1{
-    font-size:34px;
-    margin-bottom:10px;
-}
-
-.page-title p{
-    color:#94a3b8;
-}
-
-.board{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    overflow:hidden;
-}
-
-.board table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-.board th{
-    padding:18px;
-    text-align:left;
-}
-
-.board td{
-    padding:18px;
-    border-top:1px solid rgba(255,255,255,0.08);
-}
-
-.rank{
-    font-size:22px;
-    font-weight:700;
-}
-
-.gold{
-    color:#facc15;
-}
-
-.silver{
-    color:#cbd5e1;
-}
-
-.bronze{
-    color:#fb923c;
-}
-
-</style>
-
-<div class="leaderboard-container">
-
-<div class="page-title">
-    <h1>🏆 Student Leaderboard</h1>
-    <p>Top performers in quizzes</p>
+<div style="margin-bottom:24px;">
+  <div class="page-title">🏆 Leaderboard</div>
+  <div class="page-subtitle">Top quiz performers ranked by score.</div>
 </div>
 
-<div class="board">
-
-<table>
-
-<tr>
-    <th>Rank</th>
-    <th>Student</th>
-    <th>Quiz ID</th>
-    <th>Score</th>
-</tr>
-
-{% for result in results %}
-
-<tr>
-
-<td class="rank">
-
-{% if loop.index == 1 %}
-<span class="gold">🥇</span>
-
-{% elif loop.index == 2 %}
-<span class="silver">🥈</span>
-
-{% elif loop.index == 3 %}
-<span class="bronze">🥉</span>
-
-{% else %}
-{{ loop.index }}
-{% endif %}
-
-</td>
-
-<td>{{ result.student_name }}</td>
-
-<td>#{{ result.quiz_id }}</td>
-
-<td>{{ result.score }}</td>
-
-</tr>
-
-{% endfor %}
-
-</table>
-
+<div class="card" style="padding:0;overflow:hidden;">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:70px;">Rank</th>
+        <th>Student</th>
+        <th>Quiz ID</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for result in results %}
+      <tr {% if loop.index <= 3 %}style="background:var(--surface2);"{% endif %}>
+        <td style="font-size:20px;text-align:center;">
+          {% if loop.index == 1 %}🥇
+          {% elif loop.index == 2 %}🥈
+          {% elif loop.index == 3 %}🥉
+          {% else %}<span style="font-size:13px;color:var(--muted);font-weight:600;">{{ loop.index }}</span>
+          {% endif %}
+        </td>
+        <td style="font-weight:{% if loop.index <= 3 %}700{% else %}500{% endif %};">{{ result.student_name }}</td>
+        <td style="color:var(--muted);">#{{ result.quiz_id }}</td>
+        <td>
+          <span class="badge {% if result.score == 1 %}badge-success{% else %}badge-danger{% endif %}">
+            {{ result.score }} pts
+          </span>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" style="text-align:center;color:var(--muted);padding:40px;">No results yet. Be the first to attempt a quiz!</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
 </div>
-
-</div>
-
 {% endblock %}

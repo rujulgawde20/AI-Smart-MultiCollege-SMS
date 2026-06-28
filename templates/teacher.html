@@ -1,441 +1,200 @@
 {% extends 'base.html' %}
-
-{% block title %}
-Teacher Dashboard
-{% endblock %}
-
-{% block content %}
-
-<style>
-.dashboard-container{
-    max-width:1400px;
-    margin:auto;
-}
-
-.dashboard-title{
-    margin-bottom:25px;
-}
-
-.dashboard-title h1{
-    font-size:32px;
-}
-
-.dashboard-title p{
-    color:#94a3b8;
-}
-
-.cards{
-    display:flex;
-    gap:80px;
-    margin-bottom:25px;
-}
-
-.card{
-    width:300px;
-    background:#1e293b;
-    padding:40px;
-    border-radius:15px;
-}
-
-.card:hover{
-    transform:translateY(-5px);
-}
-
-.card h3{
-    color:#94a3b8;
-    margin-bottom:10px;
-}
-
-.card h1{
-    font-size:38px;
-}
-
-.panel{
-    background:#1e293b;
-    padding:20px;
-    border-radius:15px;
-}
-
-.filters-panel{
-    margin-bottom:25px;
-}
-
-.filters{
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-}
-
-.filters select{
-    padding:10px;
-    border:none;
-    border-radius:8px;
-    background:#0f172a;
-    color:white;
-}
-
-.filters button{
-    padding:10px 20px;
-    border:none;
-    border-radius:8px;
-    background:#2563eb;
-    color:white;
-    cursor:pointer;
-}
-
-.filters button:hover{
-    background:#1d4ed8;
-}
-
-.main-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-    margin-bottom:25px;
-}
-
-.notice-item{
-    background:#0f172a;
-    padding:12px;
-    border-radius:10px;
-    margin-bottom:12px;
-}
-
-.notice-item strong{
-    color:#60a5fa;
-}
-
-.action-panel{
-    width:100%;
-}
-
-.action-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin-top:20px;
-}
-
-.action{
-    background:#0f172a;
-    padding:14px;
-    border:1px solid #334155;
-}
-
-.action a{
-    display:block;
-    font-size:15px;
-}
-
-.action:hover{
-    background:#2563eb;
-}
-
-.action a{
-    color:white;
-    text-decoration:none;
-    font-weight:500;
-}
-
-.chart-container{
-    height:280px;
-}
-
-@media(max-width:1000px){
-
-    .cards{
-        grid-template-columns:1fr;
-    }
-
-    .main-grid{
-        grid-template-columns:1fr;
-    }
-
-    .action-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-}
-
-</style>
-
-<!-- HEADER -->
-
-<div class="dashboard-title">
-
-    <h1>👨‍🏫 Teacher Dashboard</h1>
-
-    <p>
-        Manage Students, Quizzes, Attendance & Performance Analytics
-    </p>
-
-</div>
-
-<!-- STATS -->
-
-<div class="cards">
-
-    <div class="card">
-
-        <h3>Total Students</h3>
-
-        <h1>{{ total_students }}</h1>
-
-    </div>
-
-    <div class="card">
-
-        <h3>Total Quizzes</h3>
-
-        <h1>{{ total_quizzes }}</h1>
-
-    </div>
-
-    <div class="card">
-
-        <h3>Total Results</h3>
-
-        <h1>{{ total_results }}</h1>
-
-    </div>
-
-</div>
-
-<!-- FILTERS -->
-
-<div class="panel filters-panel">
-
-<form method="GET" action="/teacher">
-
-    <div class="filters">
-
-        <select name="branch_id">
-
-            <option value="">All Branches</option>
-
-            <option value="1">Computer Science</option>
-
-            <option value="2">Information Technology</option>
-
-            <option value="3">Electrical Engineering</option>
-
-        </select>
-
-        <select name="semester">
-
-            <option value="">All Semesters</option>
-
-            <option value="FY-Sem1">FY-Sem1</option>
-
-            <option value="FY-Sem2">FY-Sem2</option>
-
-            <option value="SY-Sem3">SY-Sem3</option>
-
-            <option value="SY-Sem4">SY-Sem4</option>
-
-            <option value="TY-Sem5">TY-Sem5</option>
-
-            <option value="TY-Sem6">TY-Sem6</option>
-
-        </select>
-
-        <select name="division">
-
-            <option value="">All Divisions</option>
-
-            <option value="A">A</option>
-
-            <option value="B">B</option>
-
-            <option value="C">C</option>
-
-        </select>
-
-        <button type="submit">
-
-            Apply Filters
-
-        </button>
-
-    </div>
-
-</form>
-
-</div>
-
-<!-- CHART + NOTICE -->
-
-<div class="main-grid">
-
-    <!-- CHART -->
-
-    <div class="panel">
-
-        <h3>📊 Branch & Division Statistics</h3>
-
-        <br>
-
-        <div class="chart-container">
-
-            <canvas id="branchChart"></canvas>
-
-        </div>
-
-    </div>
-
-    <!-- NOTICE -->
-
-    <div class="panel">
-
-        <h3>📢 Notices</h3>
-
-        <br>
-
-        {% for notice in notices %}
-
-        <div class="notice-item">
-
-            <strong>{{ notice.title }}</strong>
-
-            <p style="margin-top:6px;">
-                {{ notice.message }}
-            </p>
-
-        </div>
-
-        {% else %}
-
-        <div class="notice-item">
-
-            No notices available.
-
-        </div>
-
-        {% endfor %}
-
-    </div>
-
-</div>
-
-<!-- QUICK ACTIONS -->
-
-<div class="panel action-panel">
-
-    <h3>⚡ Quick Actions</h3>
-
-    <div class="action-grid">
-
-        <div class="action">
-            <a href="/upload-notes">📚 Upload Notes</a>
-        </div>
-
-        <div class="action">
-            <a href="/teacher-notes">📖 Notes</a>
-        </div>
-
-        <div class="action">
-            <a href="/add-quiz">📝 Add Quiz</a>
-        </div>
-
-        <div class="action">
-            <a href="/ai-quiz">🤖 AI Quiz Generator</a>
-        </div>
-
-        <div class="action">
-            <a href="/view-quizzes">📝 Quizzes</a>
-        </div>
-
-        <div class="action">
-            <a href="/results">📊 Results</a>
-        </div>
-
-        <div class="action">
-            <a href="/leaderboard">🏆 Leaderboard</a>
-        </div>
-
-        <div class="action">
-            <a href="/assignments">📋 Assignments</a>
-        </div>
-
-        <div class="action">
-            <a href="/attendance">📅 Attendance</a>
-        </div>
-
-        <div class="action">
-            <a href="/attendance-report">📈 Attendance Report</a>
-        </div>
+{% block title %}Teacher Dashboard{% endblock %}
+{% block page_name %}Dashboard{% endblock %}
  
-    </div>
-
+{% block sidebar %}
+<div class="nav-section-label">Main</div>
+<a href="/teacher" class="nav-link active"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/attendance" class="nav-link"><span class="nav-icon">📅</span> Mark Attendance</a>
+<a href="/attendance-report" class="nav-link"><span class="nav-icon">📈</span> Attendance Report</a>
+ 
+<div class="nav-section-label">Content</div>
+<a href="/upload-notes" class="nav-link"><span class="nav-icon">📚</span> Upload Notes</a>
+<a href="/teacher-notes" class="nav-link"><span class="nav-icon">📖</span> My Notes</a>
+<a href="/view-quizzes" class="nav-link"><span class="nav-icon">📝</span> Quizzes</a>
+<a href="/results" class="nav-link"><span class="nav-icon">📊</span> Results</a>
+ 
+<div class="nav-section-label">More</div>
+<a href="/assignments" class="nav-link"><span class="nav-icon">📋</span> Assignments</a>
+<a href="/leaderboard" class="nav-link"><span class="nav-icon">🏆</span> Leaderboard</a>
+<a href="/ai-chat" class="nav-link"><span class="nav-icon">🤖</span> AI Assistant</a>
+{% endblock %}
+ 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Teacher{% endblock %}
+ 
+{% block content %}
+<div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+  <div>
+    <div class="page-title">Welcome back, {{ current_user.name }} 👨‍🏫</div>
+    <div class="page-subtitle">Here's your teaching overview for today.</div>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <a href="/attendance" class="btn btn-primary">📅 Mark Attendance</a>
+    <a href="/add-quiz" class="btn btn-secondary">➕ New Quiz</a>
+  </div>
 </div>
+ 
+<!-- Stats -->
+<div class="stats-grid" style="margin-bottom:24px;">
+  <div class="stat-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="stat-label">Total Students</div>
+      <div class="stat-icon" style="background:rgba(99,102,241,0.12);color:#818cf8;">🎓</div>
+    </div>
+    <div class="stat-value">{{ total_students }}</div>
+    <div class="stat-footer">Across your classes</div>
+  </div>
+  <div class="stat-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="stat-label">Total Quizzes</div>
+      <div class="stat-icon" style="background:rgba(6,182,212,0.12);color:#06b6d4;">📝</div>
+    </div>
+    <div class="stat-value">{{ total_quizzes }}</div>
+    <div class="stat-footer">Created by you</div>
+  </div>
+  <div class="stat-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="stat-label">Quiz Attempts</div>
+      <div class="stat-icon" style="background:rgba(16,185,129,0.12);color:#10b981;">✅</div>
+    </div>
+    <div class="stat-value">{{ total_results }}</div>
+    <div class="stat-footer">By students</div>
+  </div>
+</div>
+ 
+<!-- Filters + Chart Row -->
+<div class="two-col" style="margin-bottom:20px;">
+ 
+  <!-- Chart -->
+  <div class="card">
+    <div class="section-title">📊 Branch & Division Statistics</div>
+    <canvas id="branchChart" style="max-height:260px;"></canvas>
+  </div>
+ 
+  <!-- Notices -->
+  <div class="card">
+    <div class="section-title">📢 Recent Notices</div>
+    {% for notice in notices %}
+    <div class="notice-item">
+      <div class="notice-dot"></div>
+      <div>
+        <div class="notice-title">{{ notice.title }}</div>
+        <div class="notice-msg">{{ notice.message }}</div>
+      </div>
+    </div>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px;">No notices available.</p>
+    {% endfor %}
+  </div>
+ 
+</div>
+ 
+<!-- Filter Panel -->
+<div class="card" style="margin-bottom:20px;">
+  <div class="section-title">🔍 Filter Students</div>
+  <form method="GET" action="/teacher" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+    <div style="flex:1;min-width:160px;">
+      <label>Branch</label>
+      <select name="branch_id">
+        <option value="">All Branches</option>
+        <option value="1">Computer Science</option>
+        <option value="2">Information Technology</option>
+        <option value="3">Electrical Engineering</option>
+      </select>
+    </div>
+    <div style="flex:1;min-width:140px;">
+      <label>Semester</label>
+      <select name="semester">
+        <option value="">All Semesters</option>
+        <option>FY-Sem1</option><option>FY-Sem2</option>
+        <option>SY-Sem3</option><option>SY-Sem4</option>
+        <option>TY-Sem5</option><option>TY-Sem6</option>
+      </select>
+    </div>
+    <div style="flex:1;min-width:120px;">
+      <label>Division</label>
+      <select name="division">
+        <option value="">All</option>
+        <option>A</option><option>B</option><option>C</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary" style="height:40px;margin-top:18px;">Apply</button>
+  </form>
+</div>
+ 
+<!-- Quick Actions -->
+<div class="card">
+  <div class="section-title">⚡ Quick Actions</div>
+  <div class="actions-grid">
+    <a href="/upload-notes" class="action-tile">
+      <div class="tile-icon">📚</div>
+      <div><div class="tile-label">Upload Notes</div><div class="tile-sub">Share study materials</div></div>
+    </a>
 
+    <a href="/add-quiz" class="action-tile">
+      <div class="tile-icon">📝</div>
+      <div><div class="tile-label">Create Quiz</div><div class="tile-sub">Manual quiz</div></div>
+    </a>
+
+    <a href="/ai-quiz" class="action-tile">
+      <div class="tile-icon">🤖</div>
+      <div><div class="tile-label">AI Quiz Gen</div><div class="tile-sub">Auto-generate</div></div>
+    </a>
+
+    <a href="/view-quizzes" class="action-tile">
+      <div class="tile-icon">📝</div>
+      <div><div class="tile-label">Quizzes</div><div class="tile-sub">Manage quiz bank</div></div>
+    </a>
+    <a href="/results" class="action-tile">
+      <div class="tile-icon">📊</div>
+      <div><div class="tile-label">Results</div><div class="tile-sub">View student scores</div></div>
+    </a>
+    <a href="/leaderboard" class="action-tile">
+      <div class="tile-icon">🏆</div>
+      <div><div class="tile-label">Leaderboard</div><div class="tile-sub">Top performers</div></div>
+    </a>
+    <a href="/assignments" class="action-tile">
+      <div class="tile-icon">📋</div>
+      <div><div class="tile-label">Assignments</div><div class="tile-sub">Create & manage</div></div>
+    </a>
+    <a href="/attendance" class="action-tile">
+      <div class="tile-icon">📅</div>
+      <div><div class="tile-label">Mark Attendance</div><div class="tile-sub">Daily attendance</div></div>
+    </a>
+    <a href="/attendance-report" class="action-tile">
+      <div class="tile-icon">📈</div>
+      <div><div class="tile-label">Attendance Report</div><div class="tile-sub">View records</div></div>
+    </a>
+    <a href="/ai-chat" class="action-tile">
+      <div class="tile-icon">🤖</div>
+      <div><div class="tile-label">AI Assistant</div><div class="tile-sub">Get help instantly</div></div>
+    </a>
+  </div>
+</div>
+ 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script>
 new Chart(document.getElementById('branchChart'), {
-
-    type: 'bar',
-
-    data: {
-
-        labels: [
-            'CS-A',
-            'CS-B',
-            'CS-C',
-            'IT-A',
-            'IT-B',
-            'IT-C',
-            'EE-A',
-            'EE-B',
-            'EE-C'
-        ],
-
-        datasets: [{
-
-        label: 'Students',
-
-        data: [
-            {{ cs_a }},
-            {{ cs_b }},
-            {{ cs_c }},
-            {{ it_a }},
-            {{ it_b }},
-            {{ it_c }},
-            {{ ee_a }},
-            {{ ee_b }},
-            {{ ee_c }}
-        ],
-
-        backgroundColor: [
-            '#3b82f6',
-            '#60a5fa',
-            '#93c5fd',
-
-            '#10b981',
-            '#34d399',
-            '#6ee7b7',
-
-            '#f59e0b',
-            '#fbbf24',
-            '#fcd34d'
-        ],
-        
-        borderRadius: 8
-
+  type: 'bar',
+  data: {
+    labels: ['CS-A','CS-B','CS-C','IT-A','IT-B','IT-C','EE-A','EE-B','EE-C'],
+    datasets: [{
+      label: 'Students',
+      data: [{{ cs_a }},{{ cs_b }},{{ cs_c }},{{ it_a }},{{ it_b }},{{ it_c }},{{ ee_a }},{{ ee_b }},{{ ee_c }}],
+      backgroundColor: ['#6366f1','#818cf8','#a5b4fc','#10b981','#34d399','#6ee7b7','#f59e0b','#fbbf24','#fcd34d'],
+      borderRadius: 6
     }]
-
-    },
-
-    options: {
-
-        responsive:true,
-
-        maintainAspectRatio:false
-
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#8b92a8' } },
+      y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8b92a8' } }
     }
-
+  }
 });
-
 </script>
-
 {% endblock %}

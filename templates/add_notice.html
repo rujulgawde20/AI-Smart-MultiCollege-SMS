@@ -1,163 +1,41 @@
 {% extends 'base.html' %}
+{% block title %}Add Notice{% endblock %}
+{% block page_name %}Add Notice{% endblock %}
 
-{% block title %}
-Add Notice
+{% block sidebar %}
+<div class="nav-section-label">Admin</div>
+<a href="/admin" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+<a href="/notices" class="nav-link"><span class="nav-icon">📢</span> Notices</a>
+<a href="/add-notice" class="nav-link active"><span class="nav-icon">➕</span> Add Notice</a>
+<a href="/students" class="nav-link"><span class="nav-icon">🎓</span> Students</a>
+<a href="/teachers" class="nav-link"><span class="nav-icon">👨‍🏫</span> Teachers</a>
 {% endblock %}
 
+{% block user_name %}{{ current_user.name }}{% endblock %}
+{% block user_role %}Administrator{% endblock %}
+
 {% block content %}
+<div style="max-width:680px;">
+  <div style="margin-bottom:24px;">
+    <div class="page-title">📢 Publish Notice</div>
+    <div class="page-subtitle">Share announcements, exam schedules and important updates.</div>
+  </div>
 
-<style>
-
-.notice-page{
-    max-width:800px;
-    margin:auto;
-}
-
-.notice-header{
-    margin-bottom:30px;
-}
-
-.notice-header h1{
-    font-size:34px;
-    font-weight:700;
-    color:white;
-    margin-bottom:8px;
-}
-
-.notice-header p{
-    color:#94a3b8;
-    font-size:15px;
-}
-
-.notice-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:35px;
-    backdrop-filter:blur(20px);
-}
-
-.form-group{
-    margin-bottom:20px;
-}
-
-.form-label{
-    display:block;
-    margin-bottom:8px;
-    font-weight:600;
-    color:white;
-}
-
-.form-input,
-.form-textarea{
-    width:100%;
-    padding:14px;
-    border:none;
-    outline:none;
-    border-radius:12px;
-    background:#0f172a;
-    color:white;
-    font-size:15px;
-}
-
-.form-input:focus,
-.form-textarea:focus{
-    border:1px solid #3b82f6;
-}
-
-.form-textarea{
-    min-height:180px;
-    resize:vertical;
-}
-
-.submit-btn{
-    background:linear-gradient(
-        135deg,
-        #4f46e5,
-        #06b6d4
-    );
-    color:white;
-    border:none;
-    padding:14px 30px;
-    border-radius:12px;
-    font-size:16px;
-    font-weight:600;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.submit-btn:hover{
-    transform:translateY(-2px);
-    box-shadow:0 8px 20px rgba(79,70,229,0.4);
-}
-
-.notice-icon{
-    font-size:40px;
-    margin-bottom:15px;
-}
-
-</style>
-
-<div class="notice-page">
-
-<div class="notice-header">
-
-    <div class="notice-icon">📢</div>
-
-    <h1>Publish New Notice</h1>
-
-    <p>
-        Share announcements, exam schedules,
-        events and important updates with students.
-    </p>
-
-</div>
-
-<div class="notice-card">
-
+  <div class="card">
     <form method="POST">
-
-        <div class="form-group">
-
-            <label class="form-label">
-                Notice Title
-            </label>
-
-            <input
-                type="text"
-                name="title"
-                class="form-input"
-                placeholder="Enter notice title"
-                required>
-
-        </div>
-
-        <div class="form-group">
-
-            <label class="form-label">
-                Notice Message
-            </label>
-
-            <textarea
-                name="message"
-                class="form-textarea"
-                placeholder="Write your notice here..."
-                required></textarea>
-
-        </div>
-
-        <button
-            type="submit"
-            class="submit-btn">
-
-            🚀 Publish Notice
-
-        </button>
-
+      <div class="form-group">
+        <label>Notice Title</label>
+        <input type="text" name="title" placeholder="e.g. Exam Schedule — December 2024" required>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea name="message" rows="6" placeholder="Write your notice here..." required style="resize:vertical;"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">🚀 Publish Notice</button>
+        <a href="/notices" class="btn btn-secondary">Cancel</a>
+      </div>
     </form>
-
+  </div>
 </div>
-
-</div>
-
 {% endblock %}

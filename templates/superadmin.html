@@ -1,275 +1,194 @@
-{% extends 'base.html' %}
-
-{% block title %}
-Super Admin Dashboard
-{% endblock %}
+{% extends "base.html" %}
 
 {% block content %}
 
-<style>
+<div class="container-fluid py-4">
 
-.dashboard-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:30px;
-}
+    <div class="mb-4">
 
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-    margin-bottom:30px;
-}
+        <h2 class="fw-bold text-primary">
+            <i class="fas fa-user-shield me-2"></i>
+            Super Admin Dashboard
+        </h2>
 
-.stat-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:25px;
-    backdrop-filter:blur(20px);
-    transition:0.3s;
-}
-
-.stat-card:hover{
-    transform:translateY(-6px);
-}
-
-.stat-card h3{
-    color:#94a3b8;
-}
-
-.stat-card h1{
-    margin-top:10px;
-    font-size:34px;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:2fr 1fr;
-    gap:20px;
-}
-
-.panel{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:25px;
-}
-
-.notice{
-    background:#1e293b;
-    padding:12px;
-    border-radius:10px;
-    margin-bottom:10px;
-}
-
-.action-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin-top:25px;
-}
-
-.action{
-    background:#1e293b;
-    padding:18px;
-    border-radius:15px;
-    text-align:center;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.action:hover{
-    background:#4f46e5;
-}
-
-.college-card{
-    background:#1e293b;
-    padding:12px;
-    border-radius:10px;
-    margin-bottom:10px;
-}
-
-.ai-panel{
-    margin-top:25px;
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    border-radius:20px;
-    padding:25px;
-}
-
-</style>
-
-<div class="dashboard-header">
-
-    <div>
-        <h1>🚀 Super Admin Dashboard</h1>
-        <p>AI Smart Multi-College Student Management System</p>
-    </div>
-
-    <div>
-        🌎 Platform Owner
-    </div>
-
-</div>
-
-<div class="cards">
-
-    <div class="stat-card">
-        <h3>Total Colleges</h3>
-        <h1>25</h1>
-    </div>
-
-    <div class="stat-card">
-        <h3>Total Students</h3>
-        <h1>48,500</h1>
-    </div>
-
-    <div class="stat-card">
-        <h3>Total Teachers</h3>
-        <h1>3,200</h1>
-    </div>
-
-    <div class="stat-card">
-        <h3>AI Usage</h3>
-        <h1>97%</h1>
-    </div>
-
-</div>
-
-<div class="grid">
-
-    <div class="panel">
-
-        <h2>📈 Platform Analytics</h2>
-
-        <br>
-
-        <canvas id="platformChart"></canvas>
+        <p class="text-muted">
+            Manage colleges and monitor the system.
+        </p>
 
     </div>
 
-    <div class="panel">
+    <div class="row g-4">
 
-        <h2>🏫 Registered Colleges</h2>
+        <div class="col-lg-3 col-md-6">
 
-        <br>
+            <div class="card shadow border-0 rounded-4 text-center">
 
-        <div class="college-card">
-            XYZ Polytechnic
+                <div class="card-body">
+
+                    <i class="fas fa-university fa-3x text-primary mb-3"></i>
+
+                    <h3>{{ total_colleges }}</h3>
+
+                    <p class="text-muted mb-0">
+                        Total Colleges
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="college-card">
-            ABC Institute of Technology
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 rounded-4 text-center">
+
+                <div class="card-body">
+
+                    <i class="fas fa-user-tie fa-3x text-success mb-3"></i>
+
+                    <h3>{{ total_admins }}</h3>
+
+                    <p class="text-muted mb-0">
+                        College Admins
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="college-card">
-            Smart Engineering College
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 rounded-4 text-center">
+
+                <div class="card-body">
+
+                    <i class="fas fa-chalkboard-teacher fa-3x text-warning mb-3"></i>
+
+                    <h3>{{ total_teachers }}</h3>
+
+                    <p class="text-muted mb-0">
+                        Teachers
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="college-card">
-            Future Tech University
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 rounded-4 text-center">
+
+                <div class="card-body">
+
+                    <i class="fas fa-user-graduate fa-3x text-danger mb-3"></i>
+
+                    <h3>{{ total_students }}</h3>
+
+                    <p class="text-muted mb-0">
+                        Students
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>
 
-</div>
+    <div class="card shadow border-0 rounded-4 mt-5">
 
-<div class="action-grid">
+        <div class="card-header bg-primary text-white">
 
-    <div class="action">
-        ➕ Add College
-    </div>
+            <h5 class="mb-0">
 
-    <div class="action">
-        🏫 Manage Colleges
-    </div>
+                <i class="fas fa-university me-2"></i>
+                Registered Colleges
 
-    <div class="action">
-        📊 View Reports
-    </div>
+            </h5>
 
-    <div class="action">
-        👨‍💻 Manage Users
-    </div>
-
-</div>
-
-<br>
-
-<div class="grid">
-
-    <div class="panel">
-
-        <h2>📢 System Notifications</h2>
-
-        <br>
-
-        <div class="notice">
-            New college registered today.
         </div>
 
-        <div class="notice">
-            AI quiz generation increased by 22%.
-        </div>
+        <div class="card-body">
 
-        <div class="notice">
-            Monthly backup completed successfully.
-        </div>
+            {% if colleges %}
 
-    </div>
+            <div class="table-responsive">
 
-    <div class="panel">
+                <table class="table table-hover">
 
-        <h2>🤖 AI Insights</h2>
+                    <thead class="table-light">
 
-        <br>
+                        <tr>
 
-        <div class="notice">
-            Top Performing College: XYZ Polytechnic
-        </div>
+                            <th>College</th>
+                            <th>Admin</th>
+                            <th>Email</th>
+                            <th>Status</th>
 
-        <div class="notice">
-            Average Student Score: 86%
-        </div>
+                        </tr>
 
-        <div class="notice">
-            Placement Success Rate: 91%
+                    </thead>
+
+                    <tbody>
+
+                        {% for college in colleges %}
+
+                        <tr>
+
+                            <td>{{ college.name }}</td>
+
+                            <td>{{ college.admin }}</td>
+
+                            <td>{{ college.email }}</td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <i class="fas fa-university fa-4x text-muted mb-3"></i>
+
+                <h4>No Colleges Registered</h4>
+
+                <p class="text-muted">
+
+                    Registered colleges will appear here.
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
         </div>
 
     </div>
 
 </div>
-
-<div class="ai-panel">
-
-    <h2>🤖 AI Platform Intelligence</h2>
-
-    <br>
-
-    <p>
-        Analyze college performance, predict student outcomes,
-        generate AI reports and monitor platform growth.
-    </p>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<script>
-new Chart(document.getElementById('platformChart'),{
-    type:'bar',
-    data:{
-        labels:['Jan','Feb','Mar','Apr','May','Jun'],
-        datasets:[{
-            label:'Active Users',
-            data:[12000,15000,19000,25000,32000,48500]
-        }]
-    },
-    options:{
-        responsive:true
-    }
-});
-</script>
 
 {% endblock %}
